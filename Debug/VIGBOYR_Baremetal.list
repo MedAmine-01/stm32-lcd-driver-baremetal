@@ -1,0 +1,2520 @@
+
+VIGBOYR_Baremetal.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   000001ac  08000000  08000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         000010dc  080001ac  080001ac  000011ac  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00025818  08001288  08001288  00002288  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .ARM.extab    00000000  08026aa0  08026aa0  00028058  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  08026aa0  08026aa0  00028058  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  08026aa0  08026aa0  00028058  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  08026aa0  08026aa0  00027aa0  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  08026aa4  08026aa4  00027aa4  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000058  20000000  08026aa8  00028000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .ccmram       00000000  10000000  10000000  00028058  2**0
+                  CONTENTS
+ 10 .bss          0002581c  20000058  20000058  00028058  2**2
+                  ALLOC
+ 11 ._user_heap_stack 00000604  20025874  20025874  00028058  2**0
+                  ALLOC
+ 12 .ARM.attributes 0000002a  00000000  00000000  00028058  2**0
+                  CONTENTS, READONLY
+ 13 .debug_info   000010bb  00000000  00000000  00028082  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_abbrev 0000050d  00000000  00000000  0002913d  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_aranges 00000120  00000000  00000000  00029650  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_rnglists 000000ce  00000000  00000000  00029770  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_macro  0003248e  00000000  00000000  0002983e  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_line   00001723  00000000  00000000  0005bccc  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .debug_str    0009120c  00000000  00000000  0005d3ef  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 20 .comment      00000043  00000000  00000000  000ee5fb  2**0
+                  CONTENTS, READONLY
+ 21 .debug_frame  000003bc  00000000  00000000  000ee640  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 22 .debug_line_str 00000056  00000000  00000000  000ee9fc  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+080001ac <__do_global_dtors_aux>:
+ 80001ac:	b510      	push	{r4, lr}
+ 80001ae:	4c05      	ldr	r4, [pc, #20]	@ (80001c4 <__do_global_dtors_aux+0x18>)
+ 80001b0:	7823      	ldrb	r3, [r4, #0]
+ 80001b2:	b933      	cbnz	r3, 80001c2 <__do_global_dtors_aux+0x16>
+ 80001b4:	4b04      	ldr	r3, [pc, #16]	@ (80001c8 <__do_global_dtors_aux+0x1c>)
+ 80001b6:	b113      	cbz	r3, 80001be <__do_global_dtors_aux+0x12>
+ 80001b8:	4804      	ldr	r0, [pc, #16]	@ (80001cc <__do_global_dtors_aux+0x20>)
+ 80001ba:	f3af 8000 	nop.w
+ 80001be:	2301      	movs	r3, #1
+ 80001c0:	7023      	strb	r3, [r4, #0]
+ 80001c2:	bd10      	pop	{r4, pc}
+ 80001c4:	20000058 	.word	0x20000058
+ 80001c8:	00000000 	.word	0x00000000
+ 80001cc:	08001270 	.word	0x08001270
+
+080001d0 <frame_dummy>:
+ 80001d0:	b508      	push	{r3, lr}
+ 80001d2:	4b03      	ldr	r3, [pc, #12]	@ (80001e0 <frame_dummy+0x10>)
+ 80001d4:	b11b      	cbz	r3, 80001de <frame_dummy+0xe>
+ 80001d6:	4903      	ldr	r1, [pc, #12]	@ (80001e4 <frame_dummy+0x14>)
+ 80001d8:	4803      	ldr	r0, [pc, #12]	@ (80001e8 <frame_dummy+0x18>)
+ 80001da:	f3af 8000 	nop.w
+ 80001de:	bd08      	pop	{r3, pc}
+ 80001e0:	00000000 	.word	0x00000000
+ 80001e4:	2000005c 	.word	0x2000005c
+ 80001e8:	08001270 	.word	0x08001270
+
+080001ec <LCD_Init>:
+void LCD_Write_Data(uint8_t *buffer, uint32_t length);
+
+
+
+
+void LCD_Init(void){
+ 80001ec:	b580      	push	{r7, lr}
+ 80001ee:	af00      	add	r7, sp, #0
+	LCD_Pin_Init();
+ 80001f0:	f000 f80a 	bl	8000208 <LCD_Pin_Init>
+	LCD_SPI_Init();
+ 80001f4:	f000 f91a 	bl	800042c <LCD_SPI_Init>
+	LCD_SPI_Enable();
+ 80001f8:	f000 f906 	bl	8000408 <LCD_SPI_Enable>
+	LCD_Reset();
+ 80001fc:	f000 f97a 	bl	80004f4 <LCD_Reset>
+	LCD_Config();
+ 8000200:	f000 f9a6 	bl	8000550 <LCD_Config>
+}
+ 8000204:	bf00      	nop
+ 8000206:	bd80      	pop	{r7, pc}
+
+08000208 <LCD_Pin_Init>:
+
+
+void LCD_Pin_Init(void){
+ 8000208:	b480      	push	{r7}
+ 800020a:	b087      	sub	sp, #28
+ 800020c:	af00      	add	r7, sp, #0
+	RCC_TypeDef *pRCC = RCC;
+ 800020e:	4b79      	ldr	r3, [pc, #484]	@ (80003f4 <LCD_Pin_Init+0x1ec>)
+ 8000210:	617b      	str	r3, [r7, #20]
+	GPIO_TypeDef *pGPIOA = GPIOA;
+ 8000212:	4b79      	ldr	r3, [pc, #484]	@ (80003f8 <LCD_Pin_Init+0x1f0>)
+ 8000214:	613b      	str	r3, [r7, #16]
+	GPIO_TypeDef *pGPIOC = GPIOC;
+ 8000216:	4b79      	ldr	r3, [pc, #484]	@ (80003fc <LCD_Pin_Init+0x1f4>)
+ 8000218:	60fb      	str	r3, [r7, #12]
+	GPIO_TypeDef *pGPIOD = GPIOD;
+ 800021a:	4b79      	ldr	r3, [pc, #484]	@ (8000400 <LCD_Pin_Init+0x1f8>)
+ 800021c:	60bb      	str	r3, [r7, #8]
+	GPIO_TypeDef *pGPIOF = GPIOF;
+ 800021e:	4b79      	ldr	r3, [pc, #484]	@ (8000404 <LCD_Pin_Init+0x1fc>)
+ 8000220:	607b      	str	r3, [r7, #4]
+
+	REG_SET_BIT(pRCC->AHB1ENR,RCC_AHB1ENR_GPIOAEN_Pos);
+ 8000222:	697b      	ldr	r3, [r7, #20]
+ 8000224:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000226:	f043 0201 	orr.w	r2, r3, #1
+ 800022a:	697b      	ldr	r3, [r7, #20]
+ 800022c:	631a      	str	r2, [r3, #48]	@ 0x30
+	REG_SET_BIT(pRCC->AHB1ENR,RCC_AHB1ENR_GPIOCEN_Pos);
+ 800022e:	697b      	ldr	r3, [r7, #20]
+ 8000230:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000232:	f043 0204 	orr.w	r2, r3, #4
+ 8000236:	697b      	ldr	r3, [r7, #20]
+ 8000238:	631a      	str	r2, [r3, #48]	@ 0x30
+	REG_SET_BIT(pRCC->AHB1ENR,RCC_AHB1ENR_GPIODEN_Pos);
+ 800023a:	697b      	ldr	r3, [r7, #20]
+ 800023c:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 800023e:	f043 0208 	orr.w	r2, r3, #8
+ 8000242:	697b      	ldr	r3, [r7, #20]
+ 8000244:	631a      	str	r2, [r3, #48]	@ 0x30
+	REG_SET_BIT(pRCC->AHB1ENR,RCC_AHB1ENR_GPIOFEN_Pos);
+ 8000246:	697b      	ldr	r3, [r7, #20]
+ 8000248:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 800024a:	f043 0220 	orr.w	r2, r3, #32
+ 800024e:	697b      	ldr	r3, [r7, #20]
+ 8000250:	631a      	str	r2, [r3, #48]	@ 0x30
+
+	//RESX
+	REG_SET_VAL(pGPIOA->MODER,0x1U,0x3,(LCD_RESX_PIN * 2U));
+ 8000252:	693b      	ldr	r3, [r7, #16]
+ 8000254:	681b      	ldr	r3, [r3, #0]
+ 8000256:	f423 4240 	bic.w	r2, r3, #49152	@ 0xc000
+ 800025a:	693b      	ldr	r3, [r7, #16]
+ 800025c:	601a      	str	r2, [r3, #0]
+ 800025e:	693b      	ldr	r3, [r7, #16]
+ 8000260:	681b      	ldr	r3, [r3, #0]
+ 8000262:	f443 4280 	orr.w	r2, r3, #16384	@ 0x4000
+ 8000266:	693b      	ldr	r3, [r7, #16]
+ 8000268:	601a      	str	r2, [r3, #0]
+	REG_CLR_BIT(pGPIOA->OTYPER,LCD_RESX_PIN);
+ 800026a:	693b      	ldr	r3, [r7, #16]
+ 800026c:	685b      	ldr	r3, [r3, #4]
+ 800026e:	f023 0280 	bic.w	r2, r3, #128	@ 0x80
+ 8000272:	693b      	ldr	r3, [r7, #16]
+ 8000274:	605a      	str	r2, [r3, #4]
+	REG_SET_VAL(pGPIOA->OSPEEDR,2U,0x3U,(LCD_RESX_PIN * 2U));
+ 8000276:	693b      	ldr	r3, [r7, #16]
+ 8000278:	689b      	ldr	r3, [r3, #8]
+ 800027a:	f423 4240 	bic.w	r2, r3, #49152	@ 0xc000
+ 800027e:	693b      	ldr	r3, [r7, #16]
+ 8000280:	609a      	str	r2, [r3, #8]
+ 8000282:	693b      	ldr	r3, [r7, #16]
+ 8000284:	689b      	ldr	r3, [r3, #8]
+ 8000286:	f443 4200 	orr.w	r2, r3, #32768	@ 0x8000
+ 800028a:	693b      	ldr	r3, [r7, #16]
+ 800028c:	609a      	str	r2, [r3, #8]
+
+
+	//CSX
+	REG_SET_VAL(pGPIOC->MODER,0x1U,0x3,(LCD_CSX_PIN * 2U));
+ 800028e:	68fb      	ldr	r3, [r7, #12]
+ 8000290:	681b      	ldr	r3, [r3, #0]
+ 8000292:	f023 0230 	bic.w	r2, r3, #48	@ 0x30
+ 8000296:	68fb      	ldr	r3, [r7, #12]
+ 8000298:	601a      	str	r2, [r3, #0]
+ 800029a:	68fb      	ldr	r3, [r7, #12]
+ 800029c:	681b      	ldr	r3, [r3, #0]
+ 800029e:	f043 0210 	orr.w	r2, r3, #16
+ 80002a2:	68fb      	ldr	r3, [r7, #12]
+ 80002a4:	601a      	str	r2, [r3, #0]
+	REG_CLR_BIT(pGPIOC->OTYPER,LCD_CSX_PIN);
+ 80002a6:	68fb      	ldr	r3, [r7, #12]
+ 80002a8:	685b      	ldr	r3, [r3, #4]
+ 80002aa:	f023 0204 	bic.w	r2, r3, #4
+ 80002ae:	68fb      	ldr	r3, [r7, #12]
+ 80002b0:	605a      	str	r2, [r3, #4]
+	REG_SET_VAL(pGPIOC->OSPEEDR,2U,0x3U,(LCD_CSX_PIN * 2U));
+ 80002b2:	68fb      	ldr	r3, [r7, #12]
+ 80002b4:	689b      	ldr	r3, [r3, #8]
+ 80002b6:	f023 0230 	bic.w	r2, r3, #48	@ 0x30
+ 80002ba:	68fb      	ldr	r3, [r7, #12]
+ 80002bc:	609a      	str	r2, [r3, #8]
+ 80002be:	68fb      	ldr	r3, [r7, #12]
+ 80002c0:	689b      	ldr	r3, [r3, #8]
+ 80002c2:	f043 0220 	orr.w	r2, r3, #32
+ 80002c6:	68fb      	ldr	r3, [r7, #12]
+ 80002c8:	609a      	str	r2, [r3, #8]
+
+	//D/CX
+	REG_SET_VAL(pGPIOD->MODER,0x1U,0x3,(LCD_DCX_PIN * 2U));
+ 80002ca:	68bb      	ldr	r3, [r7, #8]
+ 80002cc:	681b      	ldr	r3, [r3, #0]
+ 80002ce:	f023 6240 	bic.w	r2, r3, #201326592	@ 0xc000000
+ 80002d2:	68bb      	ldr	r3, [r7, #8]
+ 80002d4:	601a      	str	r2, [r3, #0]
+ 80002d6:	68bb      	ldr	r3, [r7, #8]
+ 80002d8:	681b      	ldr	r3, [r3, #0]
+ 80002da:	f043 6280 	orr.w	r2, r3, #67108864	@ 0x4000000
+ 80002de:	68bb      	ldr	r3, [r7, #8]
+ 80002e0:	601a      	str	r2, [r3, #0]
+	REG_CLR_BIT(pGPIOD->OTYPER,LCD_DCX_PIN);
+ 80002e2:	68bb      	ldr	r3, [r7, #8]
+ 80002e4:	685b      	ldr	r3, [r3, #4]
+ 80002e6:	f423 5200 	bic.w	r2, r3, #8192	@ 0x2000
+ 80002ea:	68bb      	ldr	r3, [r7, #8]
+ 80002ec:	605a      	str	r2, [r3, #4]
+	REG_SET_VAL(pGPIOD->OSPEEDR,2U,0x3U,(LCD_DCX_PIN * 2U));
+ 80002ee:	68bb      	ldr	r3, [r7, #8]
+ 80002f0:	689b      	ldr	r3, [r3, #8]
+ 80002f2:	f023 6240 	bic.w	r2, r3, #201326592	@ 0xc000000
+ 80002f6:	68bb      	ldr	r3, [r7, #8]
+ 80002f8:	609a      	str	r2, [r3, #8]
+ 80002fa:	68bb      	ldr	r3, [r7, #8]
+ 80002fc:	689b      	ldr	r3, [r3, #8]
+ 80002fe:	f043 6200 	orr.w	r2, r3, #134217728	@ 0x8000000
+ 8000302:	68bb      	ldr	r3, [r7, #8]
+ 8000304:	609a      	str	r2, [r3, #8]
+
+	//SPI_CLK(PF7)
+	REG_SET_VAL(pGPIOF->MODER,2U,0x3U,(LCD_SCL_PIN * 2U));
+ 8000306:	687b      	ldr	r3, [r7, #4]
+ 8000308:	681b      	ldr	r3, [r3, #0]
+ 800030a:	f423 4240 	bic.w	r2, r3, #49152	@ 0xc000
+ 800030e:	687b      	ldr	r3, [r7, #4]
+ 8000310:	601a      	str	r2, [r3, #0]
+ 8000312:	687b      	ldr	r3, [r7, #4]
+ 8000314:	681b      	ldr	r3, [r3, #0]
+ 8000316:	f443 4200 	orr.w	r2, r3, #32768	@ 0x8000
+ 800031a:	687b      	ldr	r3, [r7, #4]
+ 800031c:	601a      	str	r2, [r3, #0]
+	REG_CLR_BIT(pGPIOF->OTYPER,LCD_SCL_PIN);
+ 800031e:	687b      	ldr	r3, [r7, #4]
+ 8000320:	685b      	ldr	r3, [r3, #4]
+ 8000322:	f023 0280 	bic.w	r2, r3, #128	@ 0x80
+ 8000326:	687b      	ldr	r3, [r7, #4]
+ 8000328:	605a      	str	r2, [r3, #4]
+	REG_SET_VAL(pGPIOF->OSPEEDR,2U,0x3U,(LCD_SCL_PIN * 2U));
+ 800032a:	687b      	ldr	r3, [r7, #4]
+ 800032c:	689b      	ldr	r3, [r3, #8]
+ 800032e:	f423 4240 	bic.w	r2, r3, #49152	@ 0xc000
+ 8000332:	687b      	ldr	r3, [r7, #4]
+ 8000334:	609a      	str	r2, [r3, #8]
+ 8000336:	687b      	ldr	r3, [r7, #4]
+ 8000338:	689b      	ldr	r3, [r3, #8]
+ 800033a:	f443 4200 	orr.w	r2, r3, #32768	@ 0x8000
+ 800033e:	687b      	ldr	r3, [r7, #4]
+ 8000340:	609a      	str	r2, [r3, #8]
+	REG_SET_VAL(pGPIOF->AFR[0],5U,0xFU,(LCD_SCL_PIN * 4U));
+ 8000342:	687b      	ldr	r3, [r7, #4]
+ 8000344:	6a1b      	ldr	r3, [r3, #32]
+ 8000346:	f023 4270 	bic.w	r2, r3, #4026531840	@ 0xf0000000
+ 800034a:	687b      	ldr	r3, [r7, #4]
+ 800034c:	621a      	str	r2, [r3, #32]
+ 800034e:	687b      	ldr	r3, [r7, #4]
+ 8000350:	6a1b      	ldr	r3, [r3, #32]
+ 8000352:	f043 42a0 	orr.w	r2, r3, #1342177280	@ 0x50000000
+ 8000356:	687b      	ldr	r3, [r7, #4]
+ 8000358:	621a      	str	r2, [r3, #32]
+
+	//SPI_SDA(PF9)
+	REG_SET_VAL(pGPIOF->MODER,2U,0x3U,(LCD_SDA_PIN * 2U));
+ 800035a:	687b      	ldr	r3, [r7, #4]
+ 800035c:	681b      	ldr	r3, [r3, #0]
+ 800035e:	f423 2240 	bic.w	r2, r3, #786432	@ 0xc0000
+ 8000362:	687b      	ldr	r3, [r7, #4]
+ 8000364:	601a      	str	r2, [r3, #0]
+ 8000366:	687b      	ldr	r3, [r7, #4]
+ 8000368:	681b      	ldr	r3, [r3, #0]
+ 800036a:	f443 2200 	orr.w	r2, r3, #524288	@ 0x80000
+ 800036e:	687b      	ldr	r3, [r7, #4]
+ 8000370:	601a      	str	r2, [r3, #0]
+	REG_CLR_BIT(pGPIOF->OTYPER,LCD_SDA_PIN);
+ 8000372:	687b      	ldr	r3, [r7, #4]
+ 8000374:	685b      	ldr	r3, [r3, #4]
+ 8000376:	f423 7200 	bic.w	r2, r3, #512	@ 0x200
+ 800037a:	687b      	ldr	r3, [r7, #4]
+ 800037c:	605a      	str	r2, [r3, #4]
+	REG_SET_VAL(pGPIOF->OSPEEDR,2U,0x3U,(LCD_SDA_PIN * 2U));
+ 800037e:	687b      	ldr	r3, [r7, #4]
+ 8000380:	689b      	ldr	r3, [r3, #8]
+ 8000382:	f423 2240 	bic.w	r2, r3, #786432	@ 0xc0000
+ 8000386:	687b      	ldr	r3, [r7, #4]
+ 8000388:	609a      	str	r2, [r3, #8]
+ 800038a:	687b      	ldr	r3, [r7, #4]
+ 800038c:	689b      	ldr	r3, [r3, #8]
+ 800038e:	f443 2200 	orr.w	r2, r3, #524288	@ 0x80000
+ 8000392:	687b      	ldr	r3, [r7, #4]
+ 8000394:	609a      	str	r2, [r3, #8]
+	REG_SET_VAL(pGPIOF->AFR[1],5U,0xFU,((LCD_SDA_PIN % 8) * 4U));
+ 8000396:	687b      	ldr	r3, [r7, #4]
+ 8000398:	6a5b      	ldr	r3, [r3, #36]	@ 0x24
+ 800039a:	f023 02f0 	bic.w	r2, r3, #240	@ 0xf0
+ 800039e:	687b      	ldr	r3, [r7, #4]
+ 80003a0:	625a      	str	r2, [r3, #36]	@ 0x24
+ 80003a2:	687b      	ldr	r3, [r7, #4]
+ 80003a4:	6a5b      	ldr	r3, [r3, #36]	@ 0x24
+ 80003a6:	f043 0250 	orr.w	r2, r3, #80	@ 0x50
+ 80003aa:	687b      	ldr	r3, [r7, #4]
+ 80003ac:	625a      	str	r2, [r3, #36]	@ 0x24
+
+	//CSX = HIGH
+	REG_SET_BIT(pGPIOC->ODR,LCD_CSX_PIN);
+ 80003ae:	68fb      	ldr	r3, [r7, #12]
+ 80003b0:	695b      	ldr	r3, [r3, #20]
+ 80003b2:	f043 0204 	orr.w	r2, r3, #4
+ 80003b6:	68fb      	ldr	r3, [r7, #12]
+ 80003b8:	615a      	str	r2, [r3, #20]
+	//RESX = HIGH
+	REG_SET_BIT(pGPIOA->ODR,LCD_RESX_PIN);
+ 80003ba:	693b      	ldr	r3, [r7, #16]
+ 80003bc:	695b      	ldr	r3, [r3, #20]
+ 80003be:	f043 0280 	orr.w	r2, r3, #128	@ 0x80
+ 80003c2:	693b      	ldr	r3, [r7, #16]
+ 80003c4:	615a      	str	r2, [r3, #20]
+	//D/CX = HIGH
+	REG_SET_BIT(pGPIOD->ODR,LCD_DCX_PIN);
+ 80003c6:	68bb      	ldr	r3, [r7, #8]
+ 80003c8:	695b      	ldr	r3, [r3, #20]
+ 80003ca:	f443 5200 	orr.w	r2, r3, #8192	@ 0x2000
+ 80003ce:	68bb      	ldr	r3, [r7, #8]
+ 80003d0:	615a      	str	r2, [r3, #20]
+
+	REG_CLR_BIT(pGPIOD->ODR,LCD_SCL_PIN);
+ 80003d2:	68bb      	ldr	r3, [r7, #8]
+ 80003d4:	695b      	ldr	r3, [r3, #20]
+ 80003d6:	f023 0280 	bic.w	r2, r3, #128	@ 0x80
+ 80003da:	68bb      	ldr	r3, [r7, #8]
+ 80003dc:	615a      	str	r2, [r3, #20]
+	REG_CLR_BIT(pGPIOD->ODR,LCD_SDA_PIN);
+ 80003de:	68bb      	ldr	r3, [r7, #8]
+ 80003e0:	695b      	ldr	r3, [r3, #20]
+ 80003e2:	f423 7200 	bic.w	r2, r3, #512	@ 0x200
+ 80003e6:	68bb      	ldr	r3, [r7, #8]
+ 80003e8:	615a      	str	r2, [r3, #20]
+
+
+}
+ 80003ea:	bf00      	nop
+ 80003ec:	371c      	adds	r7, #28
+ 80003ee:	46bd      	mov	sp, r7
+ 80003f0:	bc80      	pop	{r7}
+ 80003f2:	4770      	bx	lr
+ 80003f4:	40023800 	.word	0x40023800
+ 80003f8:	40020000 	.word	0x40020000
+ 80003fc:	40020800 	.word	0x40020800
+ 8000400:	40020c00 	.word	0x40020c00
+ 8000404:	40021400 	.word	0x40021400
+
+08000408 <LCD_SPI_Enable>:
+
+void LCD_SPI_Enable(void)
+{
+ 8000408:	b480      	push	{r7}
+ 800040a:	b083      	sub	sp, #12
+ 800040c:	af00      	add	r7, sp, #0
+	SPI_TypeDef *pSPI = SPI;
+ 800040e:	4b06      	ldr	r3, [pc, #24]	@ (8000428 <LCD_SPI_Enable+0x20>)
+ 8000410:	607b      	str	r3, [r7, #4]
+	REG_SET_BIT(pSPI->CR1,SPI_CR1_SPE_Pos);
+ 8000412:	687b      	ldr	r3, [r7, #4]
+ 8000414:	681b      	ldr	r3, [r3, #0]
+ 8000416:	f043 0240 	orr.w	r2, r3, #64	@ 0x40
+ 800041a:	687b      	ldr	r3, [r7, #4]
+ 800041c:	601a      	str	r2, [r3, #0]
+}
+ 800041e:	bf00      	nop
+ 8000420:	370c      	adds	r7, #12
+ 8000422:	46bd      	mov	sp, r7
+ 8000424:	bc80      	pop	{r7}
+ 8000426:	4770      	bx	lr
+ 8000428:	40015000 	.word	0x40015000
+
+0800042c <LCD_SPI_Init>:
+
+void LCD_SPI_Init(void){
+ 800042c:	b480      	push	{r7}
+ 800042e:	b083      	sub	sp, #12
+ 8000430:	af00      	add	r7, sp, #0
+	SPI_TypeDef *pSPI = SPI;
+ 8000432:	4b2e      	ldr	r3, [pc, #184]	@ (80004ec <LCD_SPI_Init+0xc0>)
+ 8000434:	607b      	str	r3, [r7, #4]
+	RCC_TypeDef *pRCC = RCC;
+ 8000436:	4b2e      	ldr	r3, [pc, #184]	@ (80004f0 <LCD_SPI_Init+0xc4>)
+ 8000438:	603b      	str	r3, [r7, #0]
+
+	REG_SET_BIT(pRCC->APB2ENR,RCC_APB2ENR_SPI5EN_Pos);
+ 800043a:	683b      	ldr	r3, [r7, #0]
+ 800043c:	6c5b      	ldr	r3, [r3, #68]	@ 0x44
+ 800043e:	f443 1280 	orr.w	r2, r3, #1048576	@ 0x100000
+ 8000442:	683b      	ldr	r3, [r7, #0]
+ 8000444:	645a      	str	r2, [r3, #68]	@ 0x44
+
+	REG_SET_BIT(pSPI->CR1,SPI_CR1_MSTR_Pos);
+ 8000446:	687b      	ldr	r3, [r7, #4]
+ 8000448:	681b      	ldr	r3, [r3, #0]
+ 800044a:	f043 0204 	orr.w	r2, r3, #4
+ 800044e:	687b      	ldr	r3, [r7, #4]
+ 8000450:	601a      	str	r2, [r3, #0]
+	REG_SET_BIT(pSPI->CR1,SPI_CR1_BIDIMODE_Pos);
+ 8000452:	687b      	ldr	r3, [r7, #4]
+ 8000454:	681b      	ldr	r3, [r3, #0]
+ 8000456:	f443 4200 	orr.w	r2, r3, #32768	@ 0x8000
+ 800045a:	687b      	ldr	r3, [r7, #4]
+ 800045c:	601a      	str	r2, [r3, #0]
+	REG_SET_BIT(pSPI->CR1,SPI_CR1_BIDIOE_Pos);
+ 800045e:	687b      	ldr	r3, [r7, #4]
+ 8000460:	681b      	ldr	r3, [r3, #0]
+ 8000462:	f443 4280 	orr.w	r2, r3, #16384	@ 0x4000
+ 8000466:	687b      	ldr	r3, [r7, #4]
+ 8000468:	601a      	str	r2, [r3, #0]
+	REG_SET_BIT(pSPI->CR1,SPI_CR1_BIDIOE_Pos);
+ 800046a:	687b      	ldr	r3, [r7, #4]
+ 800046c:	681b      	ldr	r3, [r3, #0]
+ 800046e:	f443 4280 	orr.w	r2, r3, #16384	@ 0x4000
+ 8000472:	687b      	ldr	r3, [r7, #4]
+ 8000474:	601a      	str	r2, [r3, #0]
+	REG_CLR_BIT(pSPI->CR1,SPI_CR1_DFF_Pos);
+ 8000476:	687b      	ldr	r3, [r7, #4]
+ 8000478:	681b      	ldr	r3, [r3, #0]
+ 800047a:	f423 6200 	bic.w	r2, r3, #2048	@ 0x800
+ 800047e:	687b      	ldr	r3, [r7, #4]
+ 8000480:	601a      	str	r2, [r3, #0]
+	REG_SET_BIT(pSPI->CR1,SPI_CR1_SSM_Pos);
+ 8000482:	687b      	ldr	r3, [r7, #4]
+ 8000484:	681b      	ldr	r3, [r3, #0]
+ 8000486:	f443 7200 	orr.w	r2, r3, #512	@ 0x200
+ 800048a:	687b      	ldr	r3, [r7, #4]
+ 800048c:	601a      	str	r2, [r3, #0]
+	REG_SET_BIT(pSPI->CR1,SPI_CR1_SSI_Pos);
+ 800048e:	687b      	ldr	r3, [r7, #4]
+ 8000490:	681b      	ldr	r3, [r3, #0]
+ 8000492:	f443 7280 	orr.w	r2, r3, #256	@ 0x100
+ 8000496:	687b      	ldr	r3, [r7, #4]
+ 8000498:	601a      	str	r2, [r3, #0]
+	REG_CLR_BIT(pSPI->CR1,SPI_CR1_LSBFIRST_Pos);
+ 800049a:	687b      	ldr	r3, [r7, #4]
+ 800049c:	681b      	ldr	r3, [r3, #0]
+ 800049e:	f023 0280 	bic.w	r2, r3, #128	@ 0x80
+ 80004a2:	687b      	ldr	r3, [r7, #4]
+ 80004a4:	601a      	str	r2, [r3, #0]
+	REG_SET_VAL(pSPI->CR1,0x3U,0x7U,SPI_CR1_BR_Pos);
+ 80004a6:	687b      	ldr	r3, [r7, #4]
+ 80004a8:	681b      	ldr	r3, [r3, #0]
+ 80004aa:	f023 0238 	bic.w	r2, r3, #56	@ 0x38
+ 80004ae:	687b      	ldr	r3, [r7, #4]
+ 80004b0:	601a      	str	r2, [r3, #0]
+ 80004b2:	687b      	ldr	r3, [r7, #4]
+ 80004b4:	681b      	ldr	r3, [r3, #0]
+ 80004b6:	f043 0218 	orr.w	r2, r3, #24
+ 80004ba:	687b      	ldr	r3, [r7, #4]
+ 80004bc:	601a      	str	r2, [r3, #0]
+	REG_CLR_BIT(pSPI->CR1,SPI_CR1_CPOL_Pos);
+ 80004be:	687b      	ldr	r3, [r7, #4]
+ 80004c0:	681b      	ldr	r3, [r3, #0]
+ 80004c2:	f023 0202 	bic.w	r2, r3, #2
+ 80004c6:	687b      	ldr	r3, [r7, #4]
+ 80004c8:	601a      	str	r2, [r3, #0]
+	REG_CLR_BIT(pSPI->CR1,SPI_CR1_CPHA_Pos);
+ 80004ca:	687b      	ldr	r3, [r7, #4]
+ 80004cc:	681b      	ldr	r3, [r3, #0]
+ 80004ce:	f023 0201 	bic.w	r2, r3, #1
+ 80004d2:	687b      	ldr	r3, [r7, #4]
+ 80004d4:	601a      	str	r2, [r3, #0]
+	REG_CLR_BIT(pSPI->CR2,SPI_CR2_FRF_Pos);
+ 80004d6:	687b      	ldr	r3, [r7, #4]
+ 80004d8:	685b      	ldr	r3, [r3, #4]
+ 80004da:	f023 0210 	bic.w	r2, r3, #16
+ 80004de:	687b      	ldr	r3, [r7, #4]
+ 80004e0:	605a      	str	r2, [r3, #4]
+
+}
+ 80004e2:	bf00      	nop
+ 80004e4:	370c      	adds	r7, #12
+ 80004e6:	46bd      	mov	sp, r7
+ 80004e8:	bc80      	pop	{r7}
+ 80004ea:	4770      	bx	lr
+ 80004ec:	40015000 	.word	0x40015000
+ 80004f0:	40023800 	.word	0x40023800
+
+080004f4 <LCD_Reset>:
+void LCD_Reset(void){
+ 80004f4:	b480      	push	{r7}
+ 80004f6:	b083      	sub	sp, #12
+ 80004f8:	af00      	add	r7, sp, #0
+	LCD_RESX_LOW();
+ 80004fa:	4b13      	ldr	r3, [pc, #76]	@ (8000548 <LCD_Reset+0x54>)
+ 80004fc:	695b      	ldr	r3, [r3, #20]
+ 80004fe:	4a12      	ldr	r2, [pc, #72]	@ (8000548 <LCD_Reset+0x54>)
+ 8000500:	f023 0380 	bic.w	r3, r3, #128	@ 0x80
+ 8000504:	6153      	str	r3, [r2, #20]
+	for(uint32_t i=0; i < (0xFFFFU * 20U); i++);
+ 8000506:	2300      	movs	r3, #0
+ 8000508:	607b      	str	r3, [r7, #4]
+ 800050a:	e002      	b.n	8000512 <LCD_Reset+0x1e>
+ 800050c:	687b      	ldr	r3, [r7, #4]
+ 800050e:	3301      	adds	r3, #1
+ 8000510:	607b      	str	r3, [r7, #4]
+ 8000512:	687b      	ldr	r3, [r7, #4]
+ 8000514:	4a0d      	ldr	r2, [pc, #52]	@ (800054c <LCD_Reset+0x58>)
+ 8000516:	4293      	cmp	r3, r2
+ 8000518:	d9f8      	bls.n	800050c <LCD_Reset+0x18>
+	LCD_RESX_HIGH();
+ 800051a:	4b0b      	ldr	r3, [pc, #44]	@ (8000548 <LCD_Reset+0x54>)
+ 800051c:	695b      	ldr	r3, [r3, #20]
+ 800051e:	4a0a      	ldr	r2, [pc, #40]	@ (8000548 <LCD_Reset+0x54>)
+ 8000520:	f043 0380 	orr.w	r3, r3, #128	@ 0x80
+ 8000524:	6153      	str	r3, [r2, #20]
+	for(uint32_t i=0; i < (0xFFFFU * 20U); i++);
+ 8000526:	2300      	movs	r3, #0
+ 8000528:	603b      	str	r3, [r7, #0]
+ 800052a:	e002      	b.n	8000532 <LCD_Reset+0x3e>
+ 800052c:	683b      	ldr	r3, [r7, #0]
+ 800052e:	3301      	adds	r3, #1
+ 8000530:	603b      	str	r3, [r7, #0]
+ 8000532:	683b      	ldr	r3, [r7, #0]
+ 8000534:	4a05      	ldr	r2, [pc, #20]	@ (800054c <LCD_Reset+0x58>)
+ 8000536:	4293      	cmp	r3, r2
+ 8000538:	d9f8      	bls.n	800052c <LCD_Reset+0x38>
+}
+ 800053a:	bf00      	nop
+ 800053c:	bf00      	nop
+ 800053e:	370c      	adds	r7, #12
+ 8000540:	46bd      	mov	sp, r7
+ 8000542:	bc80      	pop	{r7}
+ 8000544:	4770      	bx	lr
+ 8000546:	bf00      	nop
+ 8000548:	40020000 	.word	0x40020000
+ 800054c:	0013ffeb 	.word	0x0013ffeb
+
+08000550 <LCD_Config>:
+void LCD_Config(void){
+ 8000550:	b580      	push	{r7, lr}
+ 8000552:	b086      	sub	sp, #24
+ 8000554:	af00      	add	r7, sp, #0
+	uint8_t params[15];
+		LCD_Write_Cmd(ILI9341_SWRESET);
+ 8000556:	2001      	movs	r0, #1
+ 8000558:	f000 f998 	bl	800088c <LCD_Write_Cmd>
+		LCD_Write_Cmd(ILI9341_POWERB);
+ 800055c:	20cf      	movs	r0, #207	@ 0xcf
+ 800055e:	f000 f995 	bl	800088c <LCD_Write_Cmd>
+		params[0] = 0x00;
+ 8000562:	2300      	movs	r3, #0
+ 8000564:	703b      	strb	r3, [r7, #0]
+		params[1] = 0xD9;
+ 8000566:	23d9      	movs	r3, #217	@ 0xd9
+ 8000568:	707b      	strb	r3, [r7, #1]
+		params[2] = 0x30;
+ 800056a:	2330      	movs	r3, #48	@ 0x30
+ 800056c:	70bb      	strb	r3, [r7, #2]
+		LCD_Write_Data(params, 3);
+ 800056e:	463b      	mov	r3, r7
+ 8000570:	2103      	movs	r1, #3
+ 8000572:	4618      	mov	r0, r3
+ 8000574:	f000 f9cc 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_POWER_SEQ);
+ 8000578:	20ed      	movs	r0, #237	@ 0xed
+ 800057a:	f000 f987 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x64;
+ 800057e:	2364      	movs	r3, #100	@ 0x64
+ 8000580:	703b      	strb	r3, [r7, #0]
+		params[1]= 0x03;
+ 8000582:	2303      	movs	r3, #3
+ 8000584:	707b      	strb	r3, [r7, #1]
+		params[2]= 0X12;
+ 8000586:	2312      	movs	r3, #18
+ 8000588:	70bb      	strb	r3, [r7, #2]
+		params[3]= 0X81;
+ 800058a:	2381      	movs	r3, #129	@ 0x81
+ 800058c:	70fb      	strb	r3, [r7, #3]
+		LCD_Write_Data(params, 4);
+ 800058e:	463b      	mov	r3, r7
+ 8000590:	2104      	movs	r1, #4
+ 8000592:	4618      	mov	r0, r3
+ 8000594:	f000 f9bc 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_DTCA);
+ 8000598:	20e8      	movs	r0, #232	@ 0xe8
+ 800059a:	f000 f977 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x85;
+ 800059e:	2385      	movs	r3, #133	@ 0x85
+ 80005a0:	703b      	strb	r3, [r7, #0]
+		params[1]= 0x10;
+ 80005a2:	2310      	movs	r3, #16
+ 80005a4:	707b      	strb	r3, [r7, #1]
+		params[2]= 0x7A;
+ 80005a6:	237a      	movs	r3, #122	@ 0x7a
+ 80005a8:	70bb      	strb	r3, [r7, #2]
+		LCD_Write_Data(params, 3);
+ 80005aa:	463b      	mov	r3, r7
+ 80005ac:	2103      	movs	r1, #3
+ 80005ae:	4618      	mov	r0, r3
+ 80005b0:	f000 f9ae 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_POWERA);
+ 80005b4:	20cb      	movs	r0, #203	@ 0xcb
+ 80005b6:	f000 f969 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x39;
+ 80005ba:	2339      	movs	r3, #57	@ 0x39
+ 80005bc:	703b      	strb	r3, [r7, #0]
+		params[1]= 0x2C;
+ 80005be:	232c      	movs	r3, #44	@ 0x2c
+ 80005c0:	707b      	strb	r3, [r7, #1]
+		params[2]= 0x00;
+ 80005c2:	2300      	movs	r3, #0
+ 80005c4:	70bb      	strb	r3, [r7, #2]
+		params[3]= 0x34;
+ 80005c6:	2334      	movs	r3, #52	@ 0x34
+ 80005c8:	70fb      	strb	r3, [r7, #3]
+		params[4]= 0x02;
+ 80005ca:	2302      	movs	r3, #2
+ 80005cc:	713b      	strb	r3, [r7, #4]
+		LCD_Write_Data(params, 5);
+ 80005ce:	463b      	mov	r3, r7
+ 80005d0:	2105      	movs	r1, #5
+ 80005d2:	4618      	mov	r0, r3
+ 80005d4:	f000 f99c 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_PRC);
+ 80005d8:	20f7      	movs	r0, #247	@ 0xf7
+ 80005da:	f000 f957 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x20;
+ 80005de:	2320      	movs	r3, #32
+ 80005e0:	703b      	strb	r3, [r7, #0]
+		LCD_Write_Data(params, 1);
+ 80005e2:	463b      	mov	r3, r7
+ 80005e4:	2101      	movs	r1, #1
+ 80005e6:	4618      	mov	r0, r3
+ 80005e8:	f000 f992 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_DTCB);
+ 80005ec:	20ea      	movs	r0, #234	@ 0xea
+ 80005ee:	f000 f94d 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x00;
+ 80005f2:	2300      	movs	r3, #0
+ 80005f4:	703b      	strb	r3, [r7, #0]
+		params[1]= 0x00;
+ 80005f6:	2300      	movs	r3, #0
+ 80005f8:	707b      	strb	r3, [r7, #1]
+		LCD_Write_Data(params, 2);
+ 80005fa:	463b      	mov	r3, r7
+ 80005fc:	2102      	movs	r1, #2
+ 80005fe:	4618      	mov	r0, r3
+ 8000600:	f000 f986 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_POWER1);
+ 8000604:	20c0      	movs	r0, #192	@ 0xc0
+ 8000606:	f000 f941 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x1B;
+ 800060a:	231b      	movs	r3, #27
+ 800060c:	703b      	strb	r3, [r7, #0]
+		LCD_Write_Data(params, 1);
+ 800060e:	463b      	mov	r3, r7
+ 8000610:	2101      	movs	r1, #1
+ 8000612:	4618      	mov	r0, r3
+ 8000614:	f000 f97c 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_POWER2);
+ 8000618:	20c1      	movs	r0, #193	@ 0xc1
+ 800061a:	f000 f937 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x12;
+ 800061e:	2312      	movs	r3, #18
+ 8000620:	703b      	strb	r3, [r7, #0]
+		LCD_Write_Data(params, 1);
+ 8000622:	463b      	mov	r3, r7
+ 8000624:	2101      	movs	r1, #1
+ 8000626:	4618      	mov	r0, r3
+ 8000628:	f000 f972 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_VCOM1);
+ 800062c:	20c5      	movs	r0, #197	@ 0xc5
+ 800062e:	f000 f92d 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x08;
+ 8000632:	2308      	movs	r3, #8
+ 8000634:	703b      	strb	r3, [r7, #0]
+		params[1]= 0x26;
+ 8000636:	2326      	movs	r3, #38	@ 0x26
+ 8000638:	707b      	strb	r3, [r7, #1]
+		LCD_Write_Data(params, 2);
+ 800063a:	463b      	mov	r3, r7
+ 800063c:	2102      	movs	r1, #2
+ 800063e:	4618      	mov	r0, r3
+ 8000640:	f000 f966 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_VCOM2);
+ 8000644:	20c7      	movs	r0, #199	@ 0xc7
+ 8000646:	f000 f921 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0XB7;
+ 800064a:	23b7      	movs	r3, #183	@ 0xb7
+ 800064c:	703b      	strb	r3, [r7, #0]
+		LCD_Write_Data(params, 1);
+ 800064e:	463b      	mov	r3, r7
+ 8000650:	2101      	movs	r1, #1
+ 8000652:	4618      	mov	r0, r3
+ 8000654:	f000 f95c 	bl	8000910 <LCD_Write_Data>
+
+
+		LCD_Write_Cmd(ILI9341_PIXEL_FORMAT);
+ 8000658:	203a      	movs	r0, #58	@ 0x3a
+ 800065a:	f000 f917 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x55; //select RGB565
+ 800065e:	2355      	movs	r3, #85	@ 0x55
+ 8000660:	703b      	strb	r3, [r7, #0]
+		LCD_Write_Data(params, 1);
+ 8000662:	463b      	mov	r3, r7
+ 8000664:	2101      	movs	r1, #1
+ 8000666:	4618      	mov	r0, r3
+ 8000668:	f000 f952 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_FRMCTR1);
+ 800066c:	20b1      	movs	r0, #177	@ 0xb1
+ 800066e:	f000 f90d 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x00;
+ 8000672:	2300      	movs	r3, #0
+ 8000674:	703b      	strb	r3, [r7, #0]
+		params[1]= 0x1B;//frame rate = 70
+ 8000676:	231b      	movs	r3, #27
+ 8000678:	707b      	strb	r3, [r7, #1]
+		LCD_Write_Data(params, 2);
+ 800067a:	463b      	mov	r3, r7
+ 800067c:	2102      	movs	r1, #2
+ 800067e:	4618      	mov	r0, r3
+ 8000680:	f000 f946 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_DFC);    // Display Function Control
+ 8000684:	20b6      	movs	r0, #182	@ 0xb6
+ 8000686:	f000 f901 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x0A;
+ 800068a:	230a      	movs	r3, #10
+ 800068c:	703b      	strb	r3, [r7, #0]
+		params[1]= 0xA2;
+ 800068e:	23a2      	movs	r3, #162	@ 0xa2
+ 8000690:	707b      	strb	r3, [r7, #1]
+		LCD_Write_Data(params, 2);
+ 8000692:	463b      	mov	r3, r7
+ 8000694:	2102      	movs	r1, #2
+ 8000696:	4618      	mov	r0, r3
+ 8000698:	f000 f93a 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_3GAMMA_EN);    // 3Gamma Function Disable
+ 800069c:	20f2      	movs	r0, #242	@ 0xf2
+ 800069e:	f000 f8f5 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x02;
+ 80006a2:	2302      	movs	r3, #2
+ 80006a4:	703b      	strb	r3, [r7, #0]
+		LCD_Write_Data(params, 1);
+ 80006a6:	463b      	mov	r3, r7
+ 80006a8:	2101      	movs	r1, #1
+ 80006aa:	4618      	mov	r0, r3
+ 80006ac:	f000 f930 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_GAMMA);
+ 80006b0:	2026      	movs	r0, #38	@ 0x26
+ 80006b2:	f000 f8eb 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x01;
+ 80006b6:	2301      	movs	r3, #1
+ 80006b8:	703b      	strb	r3, [r7, #0]
+		LCD_Write_Data(params, 1);
+ 80006ba:	463b      	mov	r3, r7
+ 80006bc:	2101      	movs	r1, #1
+ 80006be:	4618      	mov	r0, r3
+ 80006c0:	f000 f926 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_PGAMMA);    //Set Gamma
+ 80006c4:	20e0      	movs	r0, #224	@ 0xe0
+ 80006c6:	f000 f8e1 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x0F;
+ 80006ca:	230f      	movs	r3, #15
+ 80006cc:	703b      	strb	r3, [r7, #0]
+		params[1]= 0x1D;
+ 80006ce:	231d      	movs	r3, #29
+ 80006d0:	707b      	strb	r3, [r7, #1]
+		params[2]= 0x1A;
+ 80006d2:	231a      	movs	r3, #26
+ 80006d4:	70bb      	strb	r3, [r7, #2]
+		params[3]= 0x0A;
+ 80006d6:	230a      	movs	r3, #10
+ 80006d8:	70fb      	strb	r3, [r7, #3]
+		params[4]= 0x0D;
+ 80006da:	230d      	movs	r3, #13
+ 80006dc:	713b      	strb	r3, [r7, #4]
+		params[5]= 0x07;
+ 80006de:	2307      	movs	r3, #7
+ 80006e0:	717b      	strb	r3, [r7, #5]
+		params[6]= 0x49;
+ 80006e2:	2349      	movs	r3, #73	@ 0x49
+ 80006e4:	71bb      	strb	r3, [r7, #6]
+		params[7]= 0X66;
+ 80006e6:	2366      	movs	r3, #102	@ 0x66
+ 80006e8:	71fb      	strb	r3, [r7, #7]
+		params[8]= 0x3B;
+ 80006ea:	233b      	movs	r3, #59	@ 0x3b
+ 80006ec:	723b      	strb	r3, [r7, #8]
+		params[9]= 0x07;
+ 80006ee:	2307      	movs	r3, #7
+ 80006f0:	727b      	strb	r3, [r7, #9]
+		params[10]= 0x11;
+ 80006f2:	2311      	movs	r3, #17
+ 80006f4:	72bb      	strb	r3, [r7, #10]
+		params[11]= 0x01;
+ 80006f6:	2301      	movs	r3, #1
+ 80006f8:	72fb      	strb	r3, [r7, #11]
+		params[12]= 0x09;
+ 80006fa:	2309      	movs	r3, #9
+ 80006fc:	733b      	strb	r3, [r7, #12]
+		params[13]= 0x05;
+ 80006fe:	2305      	movs	r3, #5
+ 8000700:	737b      	strb	r3, [r7, #13]
+		params[14]= 0x04;
+ 8000702:	2304      	movs	r3, #4
+ 8000704:	73bb      	strb	r3, [r7, #14]
+		LCD_Write_Data(params, 15);
+ 8000706:	463b      	mov	r3, r7
+ 8000708:	210f      	movs	r1, #15
+ 800070a:	4618      	mov	r0, r3
+ 800070c:	f000 f900 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_NGAMMA);
+ 8000710:	20e1      	movs	r0, #225	@ 0xe1
+ 8000712:	f000 f8bb 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x00;
+ 8000716:	2300      	movs	r3, #0
+ 8000718:	703b      	strb	r3, [r7, #0]
+		params[1]= 0x18;
+ 800071a:	2318      	movs	r3, #24
+ 800071c:	707b      	strb	r3, [r7, #1]
+		params[2]= 0x1D;
+ 800071e:	231d      	movs	r3, #29
+ 8000720:	70bb      	strb	r3, [r7, #2]
+		params[3]= 0x02;
+ 8000722:	2302      	movs	r3, #2
+ 8000724:	70fb      	strb	r3, [r7, #3]
+		params[4]= 0x0F;
+ 8000726:	230f      	movs	r3, #15
+ 8000728:	713b      	strb	r3, [r7, #4]
+		params[5]= 0x04;
+ 800072a:	2304      	movs	r3, #4
+ 800072c:	717b      	strb	r3, [r7, #5]
+		params[6]= 0x36;
+ 800072e:	2336      	movs	r3, #54	@ 0x36
+ 8000730:	71bb      	strb	r3, [r7, #6]
+		params[7]= 0x13;
+ 8000732:	2313      	movs	r3, #19
+ 8000734:	71fb      	strb	r3, [r7, #7]
+		params[8]= 0x4C;
+ 8000736:	234c      	movs	r3, #76	@ 0x4c
+ 8000738:	723b      	strb	r3, [r7, #8]
+		params[9]= 0x07;
+ 800073a:	2307      	movs	r3, #7
+ 800073c:	727b      	strb	r3, [r7, #9]
+		params[10]= 0x13;
+ 800073e:	2313      	movs	r3, #19
+ 8000740:	72bb      	strb	r3, [r7, #10]
+		params[11]= 0x0F;
+ 8000742:	230f      	movs	r3, #15
+ 8000744:	72fb      	strb	r3, [r7, #11]
+		params[12]= 0x2E;
+ 8000746:	232e      	movs	r3, #46	@ 0x2e
+ 8000748:	733b      	strb	r3, [r7, #12]
+		params[13]= 0x2F;
+ 800074a:	232f      	movs	r3, #47	@ 0x2f
+ 800074c:	737b      	strb	r3, [r7, #13]
+		params[14]= 0x05;
+ 800074e:	2305      	movs	r3, #5
+ 8000750:	73bb      	strb	r3, [r7, #14]
+		LCD_Write_Data(params, 15);
+ 8000752:	463b      	mov	r3, r7
+ 8000754:	210f      	movs	r1, #15
+ 8000756:	4618      	mov	r0, r3
+ 8000758:	f000 f8da 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_RGB_INTERFACE);
+ 800075c:	20b0      	movs	r0, #176	@ 0xb0
+ 800075e:	f000 f895 	bl	800088c <LCD_Write_Cmd>
+		params[0] = 0xC2; //Data is fetched during falling edge of DOTCLK
+ 8000762:	23c2      	movs	r3, #194	@ 0xc2
+ 8000764:	703b      	strb	r3, [r7, #0]
+		LCD_Write_Data(params, 1);
+ 8000766:	463b      	mov	r3, r7
+ 8000768:	2101      	movs	r1, #1
+ 800076a:	4618      	mov	r0, r3
+ 800076c:	f000 f8d0 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_INTERFACE);
+ 8000770:	20f6      	movs	r0, #246	@ 0xf6
+ 8000772:	f000 f88b 	bl	800088c <LCD_Write_Cmd>
+		params[0] = 0x00;
+ 8000776:	2300      	movs	r3, #0
+ 8000778:	703b      	strb	r3, [r7, #0]
+		params[1] = 0x00;
+ 800077a:	2300      	movs	r3, #0
+ 800077c:	707b      	strb	r3, [r7, #1]
+		params[2] = 0x06;
+ 800077e:	2306      	movs	r3, #6
+ 8000780:	70bb      	strb	r3, [r7, #2]
+		LCD_Write_Data(params, 3);
+ 8000782:	463b      	mov	r3, r7
+ 8000784:	2103      	movs	r1, #3
+ 8000786:	4618      	mov	r0, r3
+ 8000788:	f000 f8c2 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_SLEEP_OUT); //Exit Sleep
+ 800078c:	2011      	movs	r0, #17
+ 800078e:	f000 f87d 	bl	800088c <LCD_Write_Cmd>
+		for(uint32_t i=0; i < (0xFFFFU * 20U); i++);
+ 8000792:	2300      	movs	r3, #0
+ 8000794:	617b      	str	r3, [r7, #20]
+ 8000796:	e002      	b.n	800079e <LCD_Config+0x24e>
+ 8000798:	697b      	ldr	r3, [r7, #20]
+ 800079a:	3301      	adds	r3, #1
+ 800079c:	617b      	str	r3, [r7, #20]
+ 800079e:	697b      	ldr	r3, [r7, #20]
+ 80007a0:	4a09      	ldr	r2, [pc, #36]	@ (80007c8 <LCD_Config+0x278>)
+ 80007a2:	4293      	cmp	r3, r2
+ 80007a4:	d9f8      	bls.n	8000798 <LCD_Config+0x248>
+		for(uint32_t i=0; i < (0xFFFFU * 20U); i++);
+ 80007a6:	2300      	movs	r3, #0
+ 80007a8:	613b      	str	r3, [r7, #16]
+ 80007aa:	e002      	b.n	80007b2 <LCD_Config+0x262>
+ 80007ac:	693b      	ldr	r3, [r7, #16]
+ 80007ae:	3301      	adds	r3, #1
+ 80007b0:	613b      	str	r3, [r7, #16]
+ 80007b2:	693b      	ldr	r3, [r7, #16]
+ 80007b4:	4a04      	ldr	r2, [pc, #16]	@ (80007c8 <LCD_Config+0x278>)
+ 80007b6:	4293      	cmp	r3, r2
+ 80007b8:	d9f8      	bls.n	80007ac <LCD_Config+0x25c>
+		LCD_Write_Cmd(ILI9341_DISPLAY_ON); //display on
+ 80007ba:	2029      	movs	r0, #41	@ 0x29
+ 80007bc:	f000 f866 	bl	800088c <LCD_Write_Cmd>
+
+}
+ 80007c0:	bf00      	nop
+ 80007c2:	3718      	adds	r7, #24
+ 80007c4:	46bd      	mov	sp, r7
+ 80007c6:	bd80      	pop	{r7, pc}
+ 80007c8:	0013ffeb 	.word	0x0013ffeb
+
+080007cc <LCD_Set_Orientation>:
+
+void LCD_Set_Orientation(int orientation)
+{
+ 80007cc:	b580      	push	{r7, lr}
+ 80007ce:	b084      	sub	sp, #16
+ 80007d0:	af00      	add	r7, sp, #0
+ 80007d2:	6078      	str	r0, [r7, #4]
+	uint8_t params[4];
+
+	if(orientation == LANDSCAPE){
+ 80007d4:	687b      	ldr	r3, [r7, #4]
+ 80007d6:	2b01      	cmp	r3, #1
+ 80007d8:	d124      	bne.n	8000824 <LCD_Set_Orientation+0x58>
+
+		LCD_Write_Cmd(ILI9341_RASET); //page address set
+ 80007da:	202b      	movs	r0, #43	@ 0x2b
+ 80007dc:	f000 f856 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x00;
+ 80007e0:	2300      	movs	r3, #0
+ 80007e2:	733b      	strb	r3, [r7, #12]
+		params[1]= 0x00;
+ 80007e4:	2300      	movs	r3, #0
+ 80007e6:	737b      	strb	r3, [r7, #13]
+		params[2]= 0x00;
+ 80007e8:	2300      	movs	r3, #0
+ 80007ea:	73bb      	strb	r3, [r7, #14]
+		params[3]= 0xf0; //240 rows = 0xf0
+ 80007ec:	23f0      	movs	r3, #240	@ 0xf0
+ 80007ee:	73fb      	strb	r3, [r7, #15]
+		LCD_Write_Data(params, 4);
+ 80007f0:	f107 030c 	add.w	r3, r7, #12
+ 80007f4:	2104      	movs	r1, #4
+ 80007f6:	4618      	mov	r0, r3
+ 80007f8:	f000 f88a 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_CASET);
+ 80007fc:	202a      	movs	r0, #42	@ 0x2a
+ 80007fe:	f000 f845 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x00;
+ 8000802:	2300      	movs	r3, #0
+ 8000804:	733b      	strb	r3, [r7, #12]
+		params[1]= 0x00;
+ 8000806:	2300      	movs	r3, #0
+ 8000808:	737b      	strb	r3, [r7, #13]
+		params[2]= 0x01;
+ 800080a:	2301      	movs	r3, #1
+ 800080c:	73bb      	strb	r3, [r7, #14]
+		params[3]= 0x40; //320 columns = 0x140
+ 800080e:	2340      	movs	r3, #64	@ 0x40
+ 8000810:	73fb      	strb	r3, [r7, #15]
+		LCD_Write_Data(params, 4);
+ 8000812:	f107 030c 	add.w	r3, r7, #12
+ 8000816:	2104      	movs	r1, #4
+ 8000818:	4618      	mov	r0, r3
+ 800081a:	f000 f879 	bl	8000910 <LCD_Write_Data>
+
+		params[0] = MADCTL_MV | MADCTL_MY | MADCTL_BGR; /*Memory Access Control <Landscape setting>*/
+ 800081e:	23a8      	movs	r3, #168	@ 0xa8
+ 8000820:	733b      	strb	r3, [r7, #12]
+ 8000822:	e026      	b.n	8000872 <LCD_Set_Orientation+0xa6>
+	}else if(orientation == PORTRAIT){
+ 8000824:	687b      	ldr	r3, [r7, #4]
+ 8000826:	2b00      	cmp	r3, #0
+ 8000828:	d123      	bne.n	8000872 <LCD_Set_Orientation+0xa6>
+
+		LCD_Write_Cmd(ILI9341_RASET); //page address set
+ 800082a:	202b      	movs	r0, #43	@ 0x2b
+ 800082c:	f000 f82e 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x00;
+ 8000830:	2300      	movs	r3, #0
+ 8000832:	733b      	strb	r3, [r7, #12]
+		params[1]= 0x00;
+ 8000834:	2300      	movs	r3, #0
+ 8000836:	737b      	strb	r3, [r7, #13]
+		params[2]= 0x01;
+ 8000838:	2301      	movs	r3, #1
+ 800083a:	73bb      	strb	r3, [r7, #14]
+		params[3]= 0x40; //320 rows = 0x140
+ 800083c:	2340      	movs	r3, #64	@ 0x40
+ 800083e:	73fb      	strb	r3, [r7, #15]
+		LCD_Write_Data(params, 4);
+ 8000840:	f107 030c 	add.w	r3, r7, #12
+ 8000844:	2104      	movs	r1, #4
+ 8000846:	4618      	mov	r0, r3
+ 8000848:	f000 f862 	bl	8000910 <LCD_Write_Data>
+
+		LCD_Write_Cmd(ILI9341_CASET);
+ 800084c:	202a      	movs	r0, #42	@ 0x2a
+ 800084e:	f000 f81d 	bl	800088c <LCD_Write_Cmd>
+		params[0]= 0x00;
+ 8000852:	2300      	movs	r3, #0
+ 8000854:	733b      	strb	r3, [r7, #12]
+		params[1]= 0x00;
+ 8000856:	2300      	movs	r3, #0
+ 8000858:	737b      	strb	r3, [r7, #13]
+		params[2]= 0x00;
+ 800085a:	2300      	movs	r3, #0
+ 800085c:	73bb      	strb	r3, [r7, #14]
+		params[3]= 0xf0; //240 columns = 0xf0
+ 800085e:	23f0      	movs	r3, #240	@ 0xf0
+ 8000860:	73fb      	strb	r3, [r7, #15]
+		LCD_Write_Data(params, 4);
+ 8000862:	f107 030c 	add.w	r3, r7, #12
+ 8000866:	2104      	movs	r1, #4
+ 8000868:	4618      	mov	r0, r3
+ 800086a:	f000 f851 	bl	8000910 <LCD_Write_Data>
+
+		params[0] = MADCTL_MY| MADCTL_MX| MADCTL_BGR;  /* Memory Access Control <portrait setting> */
+ 800086e:	23c8      	movs	r3, #200	@ 0xc8
+ 8000870:	733b      	strb	r3, [r7, #12]
+	}
+
+	LCD_Write_Cmd(ILI9341_MAC);    // Memory Access Control command
+ 8000872:	2036      	movs	r0, #54	@ 0x36
+ 8000874:	f000 f80a 	bl	800088c <LCD_Write_Cmd>
+	LCD_Write_Data(params, 1);
+ 8000878:	f107 030c 	add.w	r3, r7, #12
+ 800087c:	2101      	movs	r1, #1
+ 800087e:	4618      	mov	r0, r3
+ 8000880:	f000 f846 	bl	8000910 <LCD_Write_Data>
+}
+ 8000884:	bf00      	nop
+ 8000886:	3710      	adds	r7, #16
+ 8000888:	46bd      	mov	sp, r7
+ 800088a:	bd80      	pop	{r7, pc}
+
+0800088c <LCD_Write_Cmd>:
+
+void LCD_Write_Cmd(uint8_t cmd)
+{
+ 800088c:	b480      	push	{r7}
+ 800088e:	b085      	sub	sp, #20
+ 8000890:	af00      	add	r7, sp, #0
+ 8000892:	4603      	mov	r3, r0
+ 8000894:	71fb      	strb	r3, [r7, #7]
+	SPI_TypeDef *pSPI = SPI;
+ 8000896:	4b1b      	ldr	r3, [pc, #108]	@ (8000904 <LCD_Write_Cmd+0x78>)
+ 8000898:	60fb      	str	r3, [r7, #12]
+	LCD_CSX_LOW();
+ 800089a:	4b1b      	ldr	r3, [pc, #108]	@ (8000908 <LCD_Write_Cmd+0x7c>)
+ 800089c:	695b      	ldr	r3, [r3, #20]
+ 800089e:	4a1a      	ldr	r2, [pc, #104]	@ (8000908 <LCD_Write_Cmd+0x7c>)
+ 80008a0:	f023 0304 	bic.w	r3, r3, #4
+ 80008a4:	6153      	str	r3, [r2, #20]
+	LCD_DCX_LOW(); //DCX = 0 , for command
+ 80008a6:	4b19      	ldr	r3, [pc, #100]	@ (800090c <LCD_Write_Cmd+0x80>)
+ 80008a8:	695b      	ldr	r3, [r3, #20]
+ 80008aa:	4a18      	ldr	r2, [pc, #96]	@ (800090c <LCD_Write_Cmd+0x80>)
+ 80008ac:	f423 5300 	bic.w	r3, r3, #8192	@ 0x2000
+ 80008b0:	6153      	str	r3, [r2, #20]
+	while(!REG_READ_BIT(pSPI->SR,SPI_SR_TXE_Pos));
+ 80008b2:	bf00      	nop
+ 80008b4:	68fb      	ldr	r3, [r7, #12]
+ 80008b6:	689b      	ldr	r3, [r3, #8]
+ 80008b8:	f003 0302 	and.w	r3, r3, #2
+ 80008bc:	2b00      	cmp	r3, #0
+ 80008be:	d0f9      	beq.n	80008b4 <LCD_Write_Cmd+0x28>
+	REG_WRITE(pSPI->DR,cmd);
+ 80008c0:	79fa      	ldrb	r2, [r7, #7]
+ 80008c2:	68fb      	ldr	r3, [r7, #12]
+ 80008c4:	60da      	str	r2, [r3, #12]
+	while(!REG_READ_BIT(pSPI->SR,SPI_SR_TXE_Pos));
+ 80008c6:	bf00      	nop
+ 80008c8:	68fb      	ldr	r3, [r7, #12]
+ 80008ca:	689b      	ldr	r3, [r3, #8]
+ 80008cc:	f003 0302 	and.w	r3, r3, #2
+ 80008d0:	2b00      	cmp	r3, #0
+ 80008d2:	d0f9      	beq.n	80008c8 <LCD_Write_Cmd+0x3c>
+	while(REG_READ_BIT(pSPI->SR,SPI_SR_BSY_Pos));
+ 80008d4:	bf00      	nop
+ 80008d6:	68fb      	ldr	r3, [r7, #12]
+ 80008d8:	689b      	ldr	r3, [r3, #8]
+ 80008da:	f003 0380 	and.w	r3, r3, #128	@ 0x80
+ 80008de:	2b00      	cmp	r3, #0
+ 80008e0:	d1f9      	bne.n	80008d6 <LCD_Write_Cmd+0x4a>
+	LCD_DCX_HIGH();
+ 80008e2:	4b0a      	ldr	r3, [pc, #40]	@ (800090c <LCD_Write_Cmd+0x80>)
+ 80008e4:	695b      	ldr	r3, [r3, #20]
+ 80008e6:	4a09      	ldr	r2, [pc, #36]	@ (800090c <LCD_Write_Cmd+0x80>)
+ 80008e8:	f443 5300 	orr.w	r3, r3, #8192	@ 0x2000
+ 80008ec:	6153      	str	r3, [r2, #20]
+	LCD_CSX_HIGH();
+ 80008ee:	4b06      	ldr	r3, [pc, #24]	@ (8000908 <LCD_Write_Cmd+0x7c>)
+ 80008f0:	695b      	ldr	r3, [r3, #20]
+ 80008f2:	4a05      	ldr	r2, [pc, #20]	@ (8000908 <LCD_Write_Cmd+0x7c>)
+ 80008f4:	f043 0304 	orr.w	r3, r3, #4
+ 80008f8:	6153      	str	r3, [r2, #20]
+}
+ 80008fa:	bf00      	nop
+ 80008fc:	3714      	adds	r7, #20
+ 80008fe:	46bd      	mov	sp, r7
+ 8000900:	bc80      	pop	{r7}
+ 8000902:	4770      	bx	lr
+ 8000904:	40015000 	.word	0x40015000
+ 8000908:	40020800 	.word	0x40020800
+ 800090c:	40020c00 	.word	0x40020c00
+
+08000910 <LCD_Write_Data>:
+
+void LCD_Write_Data(uint8_t *buffer, uint32_t length){
+ 8000910:	b480      	push	{r7}
+ 8000912:	b085      	sub	sp, #20
+ 8000914:	af00      	add	r7, sp, #0
+ 8000916:	6078      	str	r0, [r7, #4]
+ 8000918:	6039      	str	r1, [r7, #0]
+	SPI_TypeDef *pSPI = SPI;
+ 800091a:	4b1d      	ldr	r3, [pc, #116]	@ (8000990 <LCD_Write_Data+0x80>)
+ 800091c:	60bb      	str	r3, [r7, #8]
+		for(uint32_t i = 0 ; i < length ;i++){
+ 800091e:	2300      	movs	r3, #0
+ 8000920:	60fb      	str	r3, [r7, #12]
+ 8000922:	e02a      	b.n	800097a <LCD_Write_Data+0x6a>
+			LCD_CSX_LOW();
+ 8000924:	4b1b      	ldr	r3, [pc, #108]	@ (8000994 <LCD_Write_Data+0x84>)
+ 8000926:	695b      	ldr	r3, [r3, #20]
+ 8000928:	4a1a      	ldr	r2, [pc, #104]	@ (8000994 <LCD_Write_Data+0x84>)
+ 800092a:	f023 0304 	bic.w	r3, r3, #4
+ 800092e:	6153      	str	r3, [r2, #20]
+			while(!REG_READ_BIT(pSPI->SR,SPI_SR_TXE_Pos));
+ 8000930:	bf00      	nop
+ 8000932:	68bb      	ldr	r3, [r7, #8]
+ 8000934:	689b      	ldr	r3, [r3, #8]
+ 8000936:	f003 0302 	and.w	r3, r3, #2
+ 800093a:	2b00      	cmp	r3, #0
+ 800093c:	d0f9      	beq.n	8000932 <LCD_Write_Data+0x22>
+			REG_WRITE(pSPI->DR,buffer[i]);
+ 800093e:	687a      	ldr	r2, [r7, #4]
+ 8000940:	68fb      	ldr	r3, [r7, #12]
+ 8000942:	4413      	add	r3, r2
+ 8000944:	781b      	ldrb	r3, [r3, #0]
+ 8000946:	461a      	mov	r2, r3
+ 8000948:	68bb      	ldr	r3, [r7, #8]
+ 800094a:	60da      	str	r2, [r3, #12]
+			while(!REG_READ_BIT(pSPI->SR,SPI_SR_TXE_Pos));
+ 800094c:	bf00      	nop
+ 800094e:	68bb      	ldr	r3, [r7, #8]
+ 8000950:	689b      	ldr	r3, [r3, #8]
+ 8000952:	f003 0302 	and.w	r3, r3, #2
+ 8000956:	2b00      	cmp	r3, #0
+ 8000958:	d0f9      	beq.n	800094e <LCD_Write_Data+0x3e>
+			while(REG_READ_BIT(pSPI->SR,SPI_SR_BSY_Pos));
+ 800095a:	bf00      	nop
+ 800095c:	68bb      	ldr	r3, [r7, #8]
+ 800095e:	689b      	ldr	r3, [r3, #8]
+ 8000960:	f003 0380 	and.w	r3, r3, #128	@ 0x80
+ 8000964:	2b00      	cmp	r3, #0
+ 8000966:	d1f9      	bne.n	800095c <LCD_Write_Data+0x4c>
+			LCD_CSX_HIGH();
+ 8000968:	4b0a      	ldr	r3, [pc, #40]	@ (8000994 <LCD_Write_Data+0x84>)
+ 800096a:	695b      	ldr	r3, [r3, #20]
+ 800096c:	4a09      	ldr	r2, [pc, #36]	@ (8000994 <LCD_Write_Data+0x84>)
+ 800096e:	f043 0304 	orr.w	r3, r3, #4
+ 8000972:	6153      	str	r3, [r2, #20]
+		for(uint32_t i = 0 ; i < length ;i++){
+ 8000974:	68fb      	ldr	r3, [r7, #12]
+ 8000976:	3301      	adds	r3, #1
+ 8000978:	60fb      	str	r3, [r7, #12]
+ 800097a:	68fa      	ldr	r2, [r7, #12]
+ 800097c:	683b      	ldr	r3, [r7, #0]
+ 800097e:	429a      	cmp	r2, r3
+ 8000980:	d3d0      	bcc.n	8000924 <LCD_Write_Data+0x14>
+		}
+
+}
+ 8000982:	bf00      	nop
+ 8000984:	bf00      	nop
+ 8000986:	3714      	adds	r7, #20
+ 8000988:	46bd      	mov	sp, r7
+ 800098a:	bc80      	pop	{r7}
+ 800098c:	4770      	bx	lr
+ 800098e:	bf00      	nop
+ 8000990:	40015000 	.word	0x40015000
+ 8000994:	40020800 	.word	0x40020800
+
+08000998 <lcd_get_fb_address>:
+
+uint8_t fb[FB_SIZE];
+
+
+uint32_t lcd_get_fb_address(void)
+{
+ 8000998:	b480      	push	{r7}
+ 800099a:	af00      	add	r7, sp, #0
+	return (uint32_t)&fb[0];
+ 800099c:	4b02      	ldr	r3, [pc, #8]	@ (80009a8 <lcd_get_fb_address+0x10>)
+}
+ 800099e:	4618      	mov	r0, r3
+ 80009a0:	46bd      	mov	sp, r7
+ 80009a2:	bc80      	pop	{r7}
+ 80009a4:	4770      	bx	lr
+ 80009a6:	bf00      	nop
+ 80009a8:	20000074 	.word	0x20000074
+
+080009ac <Convert_RGB888_to_RGB565>:
+
+
+
+
+uint16_t Convert_RGB888_to_RGB565(uint32_t rgb888)
+{
+ 80009ac:	b480      	push	{r7}
+ 80009ae:	b085      	sub	sp, #20
+ 80009b0:	af00      	add	r7, sp, #0
+ 80009b2:	6078      	str	r0, [r7, #4]
+    uint16_t r,g,b;
+	r = (rgb888 >> 19) & 0x1FU;
+ 80009b4:	687b      	ldr	r3, [r7, #4]
+ 80009b6:	0cdb      	lsrs	r3, r3, #19
+ 80009b8:	b29b      	uxth	r3, r3
+ 80009ba:	f003 031f 	and.w	r3, r3, #31
+ 80009be:	81fb      	strh	r3, [r7, #14]
+	g = (rgb888 >> 10) & 0x3FU;
+ 80009c0:	687b      	ldr	r3, [r7, #4]
+ 80009c2:	0a9b      	lsrs	r3, r3, #10
+ 80009c4:	b29b      	uxth	r3, r3
+ 80009c6:	f003 033f 	and.w	r3, r3, #63	@ 0x3f
+ 80009ca:	81bb      	strh	r3, [r7, #12]
+	b = (rgb888 >> 3)  & 0x1FU;
+ 80009cc:	687b      	ldr	r3, [r7, #4]
+ 80009ce:	08db      	lsrs	r3, r3, #3
+ 80009d0:	b29b      	uxth	r3, r3
+ 80009d2:	f003 031f 	and.w	r3, r3, #31
+ 80009d6:	817b      	strh	r3, [r7, #10]
+	return (uint16_t)((r << 11) | (g << 5) | b);
+ 80009d8:	f9b7 300e 	ldrsh.w	r3, [r7, #14]
+ 80009dc:	02db      	lsls	r3, r3, #11
+ 80009de:	b21a      	sxth	r2, r3
+ 80009e0:	f9b7 300c 	ldrsh.w	r3, [r7, #12]
+ 80009e4:	015b      	lsls	r3, r3, #5
+ 80009e6:	b21b      	sxth	r3, r3
+ 80009e8:	4313      	orrs	r3, r2
+ 80009ea:	b21a      	sxth	r2, r3
+ 80009ec:	f9b7 300a 	ldrsh.w	r3, [r7, #10]
+ 80009f0:	4313      	orrs	r3, r2
+ 80009f2:	b21b      	sxth	r3, r3
+ 80009f4:	b29b      	uxth	r3, r3
+}
+ 80009f6:	4618      	mov	r0, r3
+ 80009f8:	3714      	adds	r7, #20
+ 80009fa:	46bd      	mov	sp, r7
+ 80009fc:	bc80      	pop	{r7}
+ 80009fe:	4770      	bx	lr
+
+08000a00 <write_to_fb_rgb565>:
+ * fb_ptr : valid frame buffer pointer
+ * n_pixels : number of pixels to write
+ * rgb565 : value of the pixel
+ */
+void write_to_fb_rgb565(uint16_t *fb_ptr,uint32_t n_pixels, uint16_t rgb565)
+{
+ 8000a00:	b480      	push	{r7}
+ 8000a02:	b085      	sub	sp, #20
+ 8000a04:	af00      	add	r7, sp, #0
+ 8000a06:	60f8      	str	r0, [r7, #12]
+ 8000a08:	60b9      	str	r1, [r7, #8]
+ 8000a0a:	4613      	mov	r3, r2
+ 8000a0c:	80fb      	strh	r3, [r7, #6]
+	while(n_pixels--){
+ 8000a0e:	e005      	b.n	8000a1c <write_to_fb_rgb565+0x1c>
+		*fb_ptr = rgb565;
+ 8000a10:	68fb      	ldr	r3, [r7, #12]
+ 8000a12:	88fa      	ldrh	r2, [r7, #6]
+ 8000a14:	801a      	strh	r2, [r3, #0]
+		 fb_ptr++;
+ 8000a16:	68fb      	ldr	r3, [r7, #12]
+ 8000a18:	3302      	adds	r3, #2
+ 8000a1a:	60fb      	str	r3, [r7, #12]
+	while(n_pixels--){
+ 8000a1c:	68bb      	ldr	r3, [r7, #8]
+ 8000a1e:	1e5a      	subs	r2, r3, #1
+ 8000a20:	60ba      	str	r2, [r7, #8]
+ 8000a22:	2b00      	cmp	r3, #0
+ 8000a24:	d1f4      	bne.n	8000a10 <write_to_fb_rgb565+0x10>
+	}
+}
+ 8000a26:	bf00      	nop
+ 8000a28:	bf00      	nop
+ 8000a2a:	3714      	adds	r7, #20
+ 8000a2c:	46bd      	mov	sp, r7
+ 8000a2e:	bc80      	pop	{r7}
+ 8000a30:	4770      	bx	lr
+	...
+
+08000a34 <show_photo>:
+	//TODO
+}
+
+extern const uint8_t photo[];
+
+void show_photo(void){
+ 8000a34:	b580      	push	{r7, lr}
+ 8000a36:	af00      	add	r7, sp, #0
+	memcpy(fb, photo, FB_SIZE);
+ 8000a38:	4a05      	ldr	r2, [pc, #20]	@ (8000a50 <show_photo+0x1c>)
+ 8000a3a:	4b06      	ldr	r3, [pc, #24]	@ (8000a54 <show_photo+0x20>)
+ 8000a3c:	4610      	mov	r0, r2
+ 8000a3e:	4619      	mov	r1, r3
+ 8000a40:	f44f 3316 	mov.w	r3, #153600	@ 0x25800
+ 8000a44:	461a      	mov	r2, r3
+ 8000a46:	f000 fc05 	bl	8001254 <memcpy>
+}
+ 8000a4a:	bf00      	nop
+ 8000a4c:	bd80      	pop	{r7, pc}
+ 8000a4e:	bf00      	nop
+ 8000a50:	20000074 	.word	0x20000074
+ 8000a54:	080012a0 	.word	0x080012a0
+
+08000a58 <lcd_set_fb_background_color>:
+
+void lcd_set_fb_background_color(uint32_t rgb888)
+{
+ 8000a58:	b580      	push	{r7, lr}
+ 8000a5a:	b082      	sub	sp, #8
+ 8000a5c:	af00      	add	r7, sp, #0
+ 8000a5e:	6078      	str	r0, [r7, #4]
+#if(LCD_PIXEL_FMT == LCD_PIXEL_FMT_RGB565)
+	write_to_fb_rgb565((uint16_t*)fb,(FB_SIZE/2U),Convert_RGB888_to_RGB565(rgb888));
+ 8000a60:	6878      	ldr	r0, [r7, #4]
+ 8000a62:	f7ff ffa3 	bl	80009ac <Convert_RGB888_to_RGB565>
+ 8000a66:	4603      	mov	r3, r0
+ 8000a68:	461a      	mov	r2, r3
+ 8000a6a:	f44f 3196 	mov.w	r1, #76800	@ 0x12c00
+ 8000a6e:	4803      	ldr	r0, [pc, #12]	@ (8000a7c <lcd_set_fb_background_color+0x24>)
+ 8000a70:	f7ff ffc6 	bl	8000a00 <write_to_fb_rgb565>
+#elif(LCD_PIXEL_FMT == LCD_PIXEL_FMT_RGB888)
+	write_to_fb_rgb888(rgb888);
+#else
+	#error"Select pixel format"
+#endif
+}
+ 8000a74:	bf00      	nop
+ 8000a76:	3708      	adds	r7, #8
+ 8000a78:	46bd      	mov	sp, r7
+ 8000a7a:	bd80      	pop	{r7, pc}
+ 8000a7c:	20000074 	.word	0x20000074
+
+08000a80 <main>:
+#define POWDER_BLUE			RGB888(176, 224, 230)
+
+
+
+int main(void)
+{
+ 8000a80:	b580      	push	{r7, lr}
+ 8000a82:	b082      	sub	sp, #8
+ 8000a84:	af00      	add	r7, sp, #0
+	SystemClock_Setup();
+ 8000a86:	f000 faab 	bl	8000fe0 <SystemClock_Setup>
+	LCD_Init();
+ 8000a8a:	f7ff fbaf 	bl	80001ec <LCD_Init>
+	LTDC_Pin_Init();
+ 8000a8e:	f000 f815 	bl	8000abc <LTDC_Pin_Init>
+	LTDC_Init();
+ 8000a92:	f000 f90d 	bl	8000cb0 <LTDC_Init>
+	LTDC_Layer_Init(LTDC_Layer1);
+ 8000a96:	4807      	ldr	r0, [pc, #28]	@ (8000ab4 <main+0x34>)
+ 8000a98:	f000 f9c2 	bl	8000e20 <LTDC_Layer_Init>
+	LCD_Set_Orientation(LCD_ORIENTATION);
+ 8000a9c:	2000      	movs	r0, #0
+ 8000a9e:	f7ff fe95 	bl	80007cc <LCD_Set_Orientation>
+	uint32_t color = VIOLET_BLUE;
+ 8000aa2:	4b05      	ldr	r3, [pc, #20]	@ (8000ab8 <main+0x38>)
+ 8000aa4:	607b      	str	r3, [r7, #4]
+	lcd_set_fb_background_color(color);
+ 8000aa6:	6878      	ldr	r0, [r7, #4]
+ 8000aa8:	f7ff ffd6 	bl	8000a58 <lcd_set_fb_background_color>
+	show_photo();
+ 8000aac:	f7ff ffc2 	bl	8000a34 <show_photo>
+    /* Loop forever */
+	for(;;);
+ 8000ab0:	bf00      	nop
+ 8000ab2:	e7fd      	b.n	8000ab0 <main+0x30>
+ 8000ab4:	40016884 	.word	0x40016884
+ 8000ab8:	00e22c8a 	.word	0x00e22c8a
+
+08000abc <LTDC_Pin_Init>:
+}
+
+void LTDC_Pin_Init(void){
+ 8000abc:	b480      	push	{r7}
+ 8000abe:	b083      	sub	sp, #12
+ 8000ac0:	af00      	add	r7, sp, #0
+	//enable gpio clock
+	RCC_TypeDef *pRCC = RCC;
+ 8000ac2:	4b77      	ldr	r3, [pc, #476]	@ (8000ca0 <LTDC_Pin_Init+0x1e4>)
+ 8000ac4:	603b      	str	r3, [r7, #0]
+	REG_SET_BIT(pRCC->AHB1ENR,RCC_AHB1ENR_GPIOAEN_Pos);
+ 8000ac6:	683b      	ldr	r3, [r7, #0]
+ 8000ac8:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000aca:	f043 0201 	orr.w	r2, r3, #1
+ 8000ace:	683b      	ldr	r3, [r7, #0]
+ 8000ad0:	631a      	str	r2, [r3, #48]	@ 0x30
+	REG_SET_BIT(pRCC->AHB1ENR,RCC_AHB1ENR_GPIOBEN_Pos);
+ 8000ad2:	683b      	ldr	r3, [r7, #0]
+ 8000ad4:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000ad6:	f043 0202 	orr.w	r2, r3, #2
+ 8000ada:	683b      	ldr	r3, [r7, #0]
+ 8000adc:	631a      	str	r2, [r3, #48]	@ 0x30
+	REG_SET_BIT(pRCC->AHB1ENR,RCC_AHB1ENR_GPIOCEN_Pos);
+ 8000ade:	683b      	ldr	r3, [r7, #0]
+ 8000ae0:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000ae2:	f043 0204 	orr.w	r2, r3, #4
+ 8000ae6:	683b      	ldr	r3, [r7, #0]
+ 8000ae8:	631a      	str	r2, [r3, #48]	@ 0x30
+	REG_SET_BIT(pRCC->AHB1ENR,RCC_AHB1ENR_GPIODEN_Pos);
+ 8000aea:	683b      	ldr	r3, [r7, #0]
+ 8000aec:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000aee:	f043 0208 	orr.w	r2, r3, #8
+ 8000af2:	683b      	ldr	r3, [r7, #0]
+ 8000af4:	631a      	str	r2, [r3, #48]	@ 0x30
+	REG_SET_BIT(pRCC->AHB1ENR,RCC_AHB1ENR_GPIOGEN_Pos);
+ 8000af6:	683b      	ldr	r3, [r7, #0]
+ 8000af8:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000afa:	f043 0240 	orr.w	r2, r3, #64	@ 0x40
+ 8000afe:	683b      	ldr	r3, [r7, #0]
+ 8000b00:	631a      	str	r2, [r3, #48]	@ 0x30
+	REG_SET_BIT(pRCC->AHB1ENR,RCC_AHB1ENR_GPIOFEN_Pos);
+ 8000b02:	683b      	ldr	r3, [r7, #0]
+ 8000b04:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000b06:	f043 0220 	orr.w	r2, r3, #32
+ 8000b0a:	683b      	ldr	r3, [r7, #0]
+ 8000b0c:	631a      	str	r2, [r3, #48]	@ 0x30
+	for(int i = 0; i < total_ltdc_pins; i++){
+ 8000b0e:	2300      	movs	r3, #0
+ 8000b10:	607b      	str	r3, [r7, #4]
+ 8000b12:	e0b8      	b.n	8000c86 <LTDC_Pin_Init+0x1ca>
+		ltdc_io_ports[i]->MODER &= ~(0x3U << (ltdc_pins[i]*2U));
+ 8000b14:	4a63      	ldr	r2, [pc, #396]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000b16:	687b      	ldr	r3, [r7, #4]
+ 8000b18:	f852 3023 	ldr.w	r3, [r2, r3, lsl #2]
+ 8000b1c:	6819      	ldr	r1, [r3, #0]
+ 8000b1e:	4a62      	ldr	r2, [pc, #392]	@ (8000ca8 <LTDC_Pin_Init+0x1ec>)
+ 8000b20:	687b      	ldr	r3, [r7, #4]
+ 8000b22:	4413      	add	r3, r2
+ 8000b24:	781b      	ldrb	r3, [r3, #0]
+ 8000b26:	005b      	lsls	r3, r3, #1
+ 8000b28:	2203      	movs	r2, #3
+ 8000b2a:	fa02 f303 	lsl.w	r3, r2, r3
+ 8000b2e:	43da      	mvns	r2, r3
+ 8000b30:	485c      	ldr	r0, [pc, #368]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000b32:	687b      	ldr	r3, [r7, #4]
+ 8000b34:	f850 3023 	ldr.w	r3, [r0, r3, lsl #2]
+ 8000b38:	400a      	ands	r2, r1
+ 8000b3a:	601a      	str	r2, [r3, #0]
+		ltdc_io_ports[i]->MODER |=  (0x2U << (ltdc_pins[i]*2U));
+ 8000b3c:	4a59      	ldr	r2, [pc, #356]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000b3e:	687b      	ldr	r3, [r7, #4]
+ 8000b40:	f852 3023 	ldr.w	r3, [r2, r3, lsl #2]
+ 8000b44:	6819      	ldr	r1, [r3, #0]
+ 8000b46:	4a58      	ldr	r2, [pc, #352]	@ (8000ca8 <LTDC_Pin_Init+0x1ec>)
+ 8000b48:	687b      	ldr	r3, [r7, #4]
+ 8000b4a:	4413      	add	r3, r2
+ 8000b4c:	781b      	ldrb	r3, [r3, #0]
+ 8000b4e:	005b      	lsls	r3, r3, #1
+ 8000b50:	2202      	movs	r2, #2
+ 8000b52:	409a      	lsls	r2, r3
+ 8000b54:	4853      	ldr	r0, [pc, #332]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000b56:	687b      	ldr	r3, [r7, #4]
+ 8000b58:	f850 3023 	ldr.w	r3, [r0, r3, lsl #2]
+ 8000b5c:	430a      	orrs	r2, r1
+ 8000b5e:	601a      	str	r2, [r3, #0]
+		REG_CLR_BIT(ltdc_io_ports[i]->OTYPER, ltdc_pins[i]);
+ 8000b60:	4a50      	ldr	r2, [pc, #320]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000b62:	687b      	ldr	r3, [r7, #4]
+ 8000b64:	f852 3023 	ldr.w	r3, [r2, r3, lsl #2]
+ 8000b68:	6859      	ldr	r1, [r3, #4]
+ 8000b6a:	4a4f      	ldr	r2, [pc, #316]	@ (8000ca8 <LTDC_Pin_Init+0x1ec>)
+ 8000b6c:	687b      	ldr	r3, [r7, #4]
+ 8000b6e:	4413      	add	r3, r2
+ 8000b70:	781b      	ldrb	r3, [r3, #0]
+ 8000b72:	461a      	mov	r2, r3
+ 8000b74:	2301      	movs	r3, #1
+ 8000b76:	4093      	lsls	r3, r2
+ 8000b78:	43da      	mvns	r2, r3
+ 8000b7a:	484a      	ldr	r0, [pc, #296]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000b7c:	687b      	ldr	r3, [r7, #4]
+ 8000b7e:	f850 3023 	ldr.w	r3, [r0, r3, lsl #2]
+ 8000b82:	400a      	ands	r2, r1
+ 8000b84:	605a      	str	r2, [r3, #4]
+		REG_SET_VAL(ltdc_io_ports[i]->OSPEEDR, 2U, 0x3U, (ltdc_pins[i] * 2U));
+ 8000b86:	4a47      	ldr	r2, [pc, #284]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000b88:	687b      	ldr	r3, [r7, #4]
+ 8000b8a:	f852 3023 	ldr.w	r3, [r2, r3, lsl #2]
+ 8000b8e:	6899      	ldr	r1, [r3, #8]
+ 8000b90:	4a45      	ldr	r2, [pc, #276]	@ (8000ca8 <LTDC_Pin_Init+0x1ec>)
+ 8000b92:	687b      	ldr	r3, [r7, #4]
+ 8000b94:	4413      	add	r3, r2
+ 8000b96:	781b      	ldrb	r3, [r3, #0]
+ 8000b98:	005b      	lsls	r3, r3, #1
+ 8000b9a:	2203      	movs	r2, #3
+ 8000b9c:	fa02 f303 	lsl.w	r3, r2, r3
+ 8000ba0:	43da      	mvns	r2, r3
+ 8000ba2:	4840      	ldr	r0, [pc, #256]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000ba4:	687b      	ldr	r3, [r7, #4]
+ 8000ba6:	f850 3023 	ldr.w	r3, [r0, r3, lsl #2]
+ 8000baa:	400a      	ands	r2, r1
+ 8000bac:	609a      	str	r2, [r3, #8]
+ 8000bae:	4a3d      	ldr	r2, [pc, #244]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000bb0:	687b      	ldr	r3, [r7, #4]
+ 8000bb2:	f852 3023 	ldr.w	r3, [r2, r3, lsl #2]
+ 8000bb6:	6899      	ldr	r1, [r3, #8]
+ 8000bb8:	4a3b      	ldr	r2, [pc, #236]	@ (8000ca8 <LTDC_Pin_Init+0x1ec>)
+ 8000bba:	687b      	ldr	r3, [r7, #4]
+ 8000bbc:	4413      	add	r3, r2
+ 8000bbe:	781b      	ldrb	r3, [r3, #0]
+ 8000bc0:	005b      	lsls	r3, r3, #1
+ 8000bc2:	2202      	movs	r2, #2
+ 8000bc4:	409a      	lsls	r2, r3
+ 8000bc6:	4837      	ldr	r0, [pc, #220]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000bc8:	687b      	ldr	r3, [r7, #4]
+ 8000bca:	f850 3023 	ldr.w	r3, [r0, r3, lsl #2]
+ 8000bce:	430a      	orrs	r2, r1
+ 8000bd0:	609a      	str	r2, [r3, #8]
+		if(ltdc_pins[i] < 8){
+ 8000bd2:	4a35      	ldr	r2, [pc, #212]	@ (8000ca8 <LTDC_Pin_Init+0x1ec>)
+ 8000bd4:	687b      	ldr	r3, [r7, #4]
+ 8000bd6:	4413      	add	r3, r2
+ 8000bd8:	781b      	ldrb	r3, [r3, #0]
+ 8000bda:	2b07      	cmp	r3, #7
+ 8000bdc:	d826      	bhi.n	8000c2c <LTDC_Pin_Init+0x170>
+			REG_SET_VAL(ltdc_io_ports[i]->AFR[0], 14U, 0xFU, (ltdc_pins[i] * 4U));
+ 8000bde:	4a31      	ldr	r2, [pc, #196]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000be0:	687b      	ldr	r3, [r7, #4]
+ 8000be2:	f852 3023 	ldr.w	r3, [r2, r3, lsl #2]
+ 8000be6:	6a19      	ldr	r1, [r3, #32]
+ 8000be8:	4a2f      	ldr	r2, [pc, #188]	@ (8000ca8 <LTDC_Pin_Init+0x1ec>)
+ 8000bea:	687b      	ldr	r3, [r7, #4]
+ 8000bec:	4413      	add	r3, r2
+ 8000bee:	781b      	ldrb	r3, [r3, #0]
+ 8000bf0:	009b      	lsls	r3, r3, #2
+ 8000bf2:	220f      	movs	r2, #15
+ 8000bf4:	fa02 f303 	lsl.w	r3, r2, r3
+ 8000bf8:	43da      	mvns	r2, r3
+ 8000bfa:	482a      	ldr	r0, [pc, #168]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000bfc:	687b      	ldr	r3, [r7, #4]
+ 8000bfe:	f850 3023 	ldr.w	r3, [r0, r3, lsl #2]
+ 8000c02:	400a      	ands	r2, r1
+ 8000c04:	621a      	str	r2, [r3, #32]
+ 8000c06:	4a27      	ldr	r2, [pc, #156]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000c08:	687b      	ldr	r3, [r7, #4]
+ 8000c0a:	f852 3023 	ldr.w	r3, [r2, r3, lsl #2]
+ 8000c0e:	6a19      	ldr	r1, [r3, #32]
+ 8000c10:	4a25      	ldr	r2, [pc, #148]	@ (8000ca8 <LTDC_Pin_Init+0x1ec>)
+ 8000c12:	687b      	ldr	r3, [r7, #4]
+ 8000c14:	4413      	add	r3, r2
+ 8000c16:	781b      	ldrb	r3, [r3, #0]
+ 8000c18:	009b      	lsls	r3, r3, #2
+ 8000c1a:	220e      	movs	r2, #14
+ 8000c1c:	409a      	lsls	r2, r3
+ 8000c1e:	4821      	ldr	r0, [pc, #132]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000c20:	687b      	ldr	r3, [r7, #4]
+ 8000c22:	f850 3023 	ldr.w	r3, [r0, r3, lsl #2]
+ 8000c26:	430a      	orrs	r2, r1
+ 8000c28:	621a      	str	r2, [r3, #32]
+ 8000c2a:	e029      	b.n	8000c80 <LTDC_Pin_Init+0x1c4>
+		}
+		else{
+			REG_SET_VAL(ltdc_io_ports[i]->AFR[1], 14U, 0xFU, ((ltdc_pins[i] % 8) * 4U));
+ 8000c2c:	4a1d      	ldr	r2, [pc, #116]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000c2e:	687b      	ldr	r3, [r7, #4]
+ 8000c30:	f852 3023 	ldr.w	r3, [r2, r3, lsl #2]
+ 8000c34:	6a59      	ldr	r1, [r3, #36]	@ 0x24
+ 8000c36:	4a1c      	ldr	r2, [pc, #112]	@ (8000ca8 <LTDC_Pin_Init+0x1ec>)
+ 8000c38:	687b      	ldr	r3, [r7, #4]
+ 8000c3a:	4413      	add	r3, r2
+ 8000c3c:	781b      	ldrb	r3, [r3, #0]
+ 8000c3e:	f003 0307 	and.w	r3, r3, #7
+ 8000c42:	009b      	lsls	r3, r3, #2
+ 8000c44:	220f      	movs	r2, #15
+ 8000c46:	fa02 f303 	lsl.w	r3, r2, r3
+ 8000c4a:	43da      	mvns	r2, r3
+ 8000c4c:	4815      	ldr	r0, [pc, #84]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000c4e:	687b      	ldr	r3, [r7, #4]
+ 8000c50:	f850 3023 	ldr.w	r3, [r0, r3, lsl #2]
+ 8000c54:	400a      	ands	r2, r1
+ 8000c56:	625a      	str	r2, [r3, #36]	@ 0x24
+ 8000c58:	4a12      	ldr	r2, [pc, #72]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000c5a:	687b      	ldr	r3, [r7, #4]
+ 8000c5c:	f852 3023 	ldr.w	r3, [r2, r3, lsl #2]
+ 8000c60:	6a59      	ldr	r1, [r3, #36]	@ 0x24
+ 8000c62:	4a11      	ldr	r2, [pc, #68]	@ (8000ca8 <LTDC_Pin_Init+0x1ec>)
+ 8000c64:	687b      	ldr	r3, [r7, #4]
+ 8000c66:	4413      	add	r3, r2
+ 8000c68:	781b      	ldrb	r3, [r3, #0]
+ 8000c6a:	f003 0307 	and.w	r3, r3, #7
+ 8000c6e:	009b      	lsls	r3, r3, #2
+ 8000c70:	220e      	movs	r2, #14
+ 8000c72:	409a      	lsls	r2, r3
+ 8000c74:	480b      	ldr	r0, [pc, #44]	@ (8000ca4 <LTDC_Pin_Init+0x1e8>)
+ 8000c76:	687b      	ldr	r3, [r7, #4]
+ 8000c78:	f850 3023 	ldr.w	r3, [r0, r3, lsl #2]
+ 8000c7c:	430a      	orrs	r2, r1
+ 8000c7e:	625a      	str	r2, [r3, #36]	@ 0x24
+	for(int i = 0; i < total_ltdc_pins; i++){
+ 8000c80:	687b      	ldr	r3, [r7, #4]
+ 8000c82:	3301      	adds	r3, #1
+ 8000c84:	607b      	str	r3, [r7, #4]
+ 8000c86:	4b09      	ldr	r3, [pc, #36]	@ (8000cac <LTDC_Pin_Init+0x1f0>)
+ 8000c88:	781b      	ldrb	r3, [r3, #0]
+ 8000c8a:	461a      	mov	r2, r3
+ 8000c8c:	687b      	ldr	r3, [r7, #4]
+ 8000c8e:	4293      	cmp	r3, r2
+ 8000c90:	f6ff af40 	blt.w	8000b14 <LTDC_Pin_Init+0x58>
+		}
+
+	}
+}
+ 8000c94:	bf00      	nop
+ 8000c96:	bf00      	nop
+ 8000c98:	370c      	adds	r7, #12
+ 8000c9a:	46bd      	mov	sp, r7
+ 8000c9c:	bc80      	pop	{r7}
+ 8000c9e:	4770      	bx	lr
+ 8000ca0:	40023800 	.word	0x40023800
+ 8000ca4:	20000000 	.word	0x20000000
+ 8000ca8:	08001288 	.word	0x08001288
+ 8000cac:	0800129e 	.word	0x0800129e
+
+08000cb0 <LTDC_Init>:
+
+void LTDC_Init(void){
+ 8000cb0:	b480      	push	{r7}
+ 8000cb2:	b083      	sub	sp, #12
+ 8000cb4:	af00      	add	r7, sp, #0
+	//enable clock
+	RCC_TypeDef *pRCC = RCC;
+ 8000cb6:	4b58      	ldr	r3, [pc, #352]	@ (8000e18 <LTDC_Init+0x168>)
+ 8000cb8:	607b      	str	r3, [r7, #4]
+	LTDC_TypeDef *pLTDC = LTDC;
+ 8000cba:	4b58      	ldr	r3, [pc, #352]	@ (8000e1c <LTDC_Init+0x16c>)
+ 8000cbc:	603b      	str	r3, [r7, #0]
+	REG_SET_BIT(pRCC->APB2ENR, RCC_APB2ENR_LTDCEN_Pos);
+ 8000cbe:	687b      	ldr	r3, [r7, #4]
+ 8000cc0:	6c5b      	ldr	r3, [r3, #68]	@ 0x44
+ 8000cc2:	f043 6280 	orr.w	r2, r3, #67108864	@ 0x4000000
+ 8000cc6:	687b      	ldr	r3, [r7, #4]
+ 8000cc8:	645a      	str	r2, [r3, #68]	@ 0x44
+
+	//horizontal synchronization timint
+	REG_SET_VAL(pLTDC->SSCR, LCD_HSW - 1U, 0x3FFU, LTDC_SSCR_HSW_Pos);
+ 8000cca:	683b      	ldr	r3, [r7, #0]
+ 8000ccc:	689b      	ldr	r3, [r3, #8]
+ 8000cce:	f023 737f 	bic.w	r3, r3, #66846720	@ 0x3fc0000
+ 8000cd2:	f423 3340 	bic.w	r3, r3, #196608	@ 0x30000
+ 8000cd6:	683a      	ldr	r2, [r7, #0]
+ 8000cd8:	6093      	str	r3, [r2, #8]
+ 8000cda:	683b      	ldr	r3, [r7, #0]
+ 8000cdc:	689b      	ldr	r3, [r3, #8]
+ 8000cde:	f443 2210 	orr.w	r2, r3, #589824	@ 0x90000
+ 8000ce2:	683b      	ldr	r3, [r7, #0]
+ 8000ce4:	609a      	str	r2, [r3, #8]
+	REG_SET_VAL(pLTDC->BPCR, LCD_HSW + LCD_HBP - 1U, 0x7FFU, 0x10U);
+ 8000ce6:	683b      	ldr	r3, [r7, #0]
+ 8000ce8:	68db      	ldr	r3, [r3, #12]
+ 8000cea:	f023 63ff 	bic.w	r3, r3, #133693440	@ 0x7f80000
+ 8000cee:	f423 23e0 	bic.w	r3, r3, #458752	@ 0x70000
+ 8000cf2:	683a      	ldr	r2, [r7, #0]
+ 8000cf4:	60d3      	str	r3, [r2, #12]
+ 8000cf6:	683b      	ldr	r3, [r7, #0]
+ 8000cf8:	68db      	ldr	r3, [r3, #12]
+ 8000cfa:	f443 12e8 	orr.w	r2, r3, #1900544	@ 0x1d0000
+ 8000cfe:	683b      	ldr	r3, [r7, #0]
+ 8000d00:	60da      	str	r2, [r3, #12]
+	REG_SET_VAL(pLTDC->AWCR, LCD_HSW + LCD_HBP + LCD_ACTIVE_WIDTH - 1U, 0x7FFU, 0x10U);
+ 8000d02:	683b      	ldr	r3, [r7, #0]
+ 8000d04:	691b      	ldr	r3, [r3, #16]
+ 8000d06:	f023 63ff 	bic.w	r3, r3, #133693440	@ 0x7f80000
+ 8000d0a:	f423 23e0 	bic.w	r3, r3, #458752	@ 0x70000
+ 8000d0e:	683a      	ldr	r2, [r7, #0]
+ 8000d10:	6113      	str	r3, [r2, #16]
+ 8000d12:	683b      	ldr	r3, [r7, #0]
+ 8000d14:	691b      	ldr	r3, [r3, #16]
+ 8000d16:	f043 7386 	orr.w	r3, r3, #17563648	@ 0x10c0000
+ 8000d1a:	f443 3380 	orr.w	r3, r3, #65536	@ 0x10000
+ 8000d1e:	683a      	ldr	r2, [r7, #0]
+ 8000d20:	6113      	str	r3, [r2, #16]
+	REG_SET_VAL(pLTDC->TWCR, LCD_HSW + LCD_HBP + LCD_ACTIVE_WIDTH + LCD_HFP - 1U, 0x7FFU, 0x10U);
+ 8000d22:	683b      	ldr	r3, [r7, #0]
+ 8000d24:	695b      	ldr	r3, [r3, #20]
+ 8000d26:	f023 63ff 	bic.w	r3, r3, #133693440	@ 0x7f80000
+ 8000d2a:	f423 23e0 	bic.w	r3, r3, #458752	@ 0x70000
+ 8000d2e:	683a      	ldr	r2, [r7, #0]
+ 8000d30:	6153      	str	r3, [r2, #20]
+ 8000d32:	683b      	ldr	r3, [r7, #0]
+ 8000d34:	695b      	ldr	r3, [r3, #20]
+ 8000d36:	f043 738b 	orr.w	r3, r3, #18219008	@ 0x1160000
+ 8000d3a:	f443 3380 	orr.w	r3, r3, #65536	@ 0x10000
+ 8000d3e:	683a      	ldr	r2, [r7, #0]
+ 8000d40:	6153      	str	r3, [r2, #20]
+
+	//vertical synchronization timint
+	REG_SET_VAL(pLTDC->SSCR, LCD_VSW - 1U, 0x3FFU, 0x0U);
+ 8000d42:	683b      	ldr	r3, [r7, #0]
+ 8000d44:	689b      	ldr	r3, [r3, #8]
+ 8000d46:	f423 737f 	bic.w	r3, r3, #1020	@ 0x3fc
+ 8000d4a:	f023 0303 	bic.w	r3, r3, #3
+ 8000d4e:	683a      	ldr	r2, [r7, #0]
+ 8000d50:	6093      	str	r3, [r2, #8]
+ 8000d52:	683b      	ldr	r3, [r7, #0]
+ 8000d54:	689b      	ldr	r3, [r3, #8]
+ 8000d56:	f043 0201 	orr.w	r2, r3, #1
+ 8000d5a:	683b      	ldr	r3, [r7, #0]
+ 8000d5c:	609a      	str	r2, [r3, #8]
+	REG_SET_VAL(pLTDC->BPCR, LCD_VSW + LCD_VBP - 1U, 0x3FFU, 0x0U);
+ 8000d5e:	683b      	ldr	r3, [r7, #0]
+ 8000d60:	68db      	ldr	r3, [r3, #12]
+ 8000d62:	f423 737f 	bic.w	r3, r3, #1020	@ 0x3fc
+ 8000d66:	f023 0303 	bic.w	r3, r3, #3
+ 8000d6a:	683a      	ldr	r2, [r7, #0]
+ 8000d6c:	60d3      	str	r3, [r2, #12]
+ 8000d6e:	683b      	ldr	r3, [r7, #0]
+ 8000d70:	68db      	ldr	r3, [r3, #12]
+ 8000d72:	f043 0205 	orr.w	r2, r3, #5
+ 8000d76:	683b      	ldr	r3, [r7, #0]
+ 8000d78:	60da      	str	r2, [r3, #12]
+	REG_SET_VAL(pLTDC->AWCR, LCD_VSW + LCD_VBP + LCD_ACTIVE_HEIGHT - 1U, 0x3FFU, 0x0U);
+ 8000d7a:	683b      	ldr	r3, [r7, #0]
+ 8000d7c:	691b      	ldr	r3, [r3, #16]
+ 8000d7e:	f423 737f 	bic.w	r3, r3, #1020	@ 0x3fc
+ 8000d82:	f023 0303 	bic.w	r3, r3, #3
+ 8000d86:	683a      	ldr	r2, [r7, #0]
+ 8000d88:	6113      	str	r3, [r2, #16]
+ 8000d8a:	683b      	ldr	r3, [r7, #0]
+ 8000d8c:	691b      	ldr	r3, [r3, #16]
+ 8000d8e:	f443 73a2 	orr.w	r3, r3, #324	@ 0x144
+ 8000d92:	f043 0301 	orr.w	r3, r3, #1
+ 8000d96:	683a      	ldr	r2, [r7, #0]
+ 8000d98:	6113      	str	r3, [r2, #16]
+	REG_SET_VAL(pLTDC->TWCR, LCD_VSW + LCD_VBP + LCD_ACTIVE_HEIGHT + LCD_VFP - 1U, 0x3FFU, 0x0U);
+ 8000d9a:	683b      	ldr	r3, [r7, #0]
+ 8000d9c:	695b      	ldr	r3, [r3, #20]
+ 8000d9e:	f423 737f 	bic.w	r3, r3, #1020	@ 0x3fc
+ 8000da2:	f023 0303 	bic.w	r3, r3, #3
+ 8000da6:	683a      	ldr	r2, [r7, #0]
+ 8000da8:	6153      	str	r3, [r2, #20]
+ 8000daa:	683b      	ldr	r3, [r7, #0]
+ 8000dac:	695b      	ldr	r3, [r3, #20]
+ 8000dae:	f443 73a4 	orr.w	r3, r3, #328	@ 0x148
+ 8000db2:	f043 0301 	orr.w	r3, r3, #1
+ 8000db6:	683a      	ldr	r2, [r7, #0]
+ 8000db8:	6153      	str	r3, [r2, #20]
+	//configure background color
+	REG_SET_VAL(pLTDC->BCCR, 0xFFU, 0xFFU, 0x8U);
+ 8000dba:	683b      	ldr	r3, [r7, #0]
+ 8000dbc:	6adb      	ldr	r3, [r3, #44]	@ 0x2c
+ 8000dbe:	f423 427f 	bic.w	r2, r3, #65280	@ 0xff00
+ 8000dc2:	683b      	ldr	r3, [r7, #0]
+ 8000dc4:	62da      	str	r2, [r3, #44]	@ 0x2c
+ 8000dc6:	683b      	ldr	r3, [r7, #0]
+ 8000dc8:	6adb      	ldr	r3, [r3, #44]	@ 0x2c
+ 8000dca:	f443 427f 	orr.w	r2, r3, #65280	@ 0xff00
+ 8000dce:	683b      	ldr	r3, [r7, #0]
+ 8000dd0:	62da      	str	r2, [r3, #44]	@ 0x2c
+	//default polarity for hsync, vsync , ltdc_clk, DE
+	REG_CLR_BIT(pLTDC->GCR, LTDC_GCR_HSPOL_Pos);
+ 8000dd2:	683b      	ldr	r3, [r7, #0]
+ 8000dd4:	699b      	ldr	r3, [r3, #24]
+ 8000dd6:	f023 4200 	bic.w	r2, r3, #2147483648	@ 0x80000000
+ 8000dda:	683b      	ldr	r3, [r7, #0]
+ 8000ddc:	619a      	str	r2, [r3, #24]
+	REG_CLR_BIT(pLTDC->GCR, LTDC_GCR_VSPOL_Pos);
+ 8000dde:	683b      	ldr	r3, [r7, #0]
+ 8000de0:	699b      	ldr	r3, [r3, #24]
+ 8000de2:	f023 4280 	bic.w	r2, r3, #1073741824	@ 0x40000000
+ 8000de6:	683b      	ldr	r3, [r7, #0]
+ 8000de8:	619a      	str	r2, [r3, #24]
+	REG_CLR_BIT(pLTDC->GCR, LTDC_GCR_PCPOL_Pos);
+ 8000dea:	683b      	ldr	r3, [r7, #0]
+ 8000dec:	699b      	ldr	r3, [r3, #24]
+ 8000dee:	f023 5280 	bic.w	r2, r3, #268435456	@ 0x10000000
+ 8000df2:	683b      	ldr	r3, [r7, #0]
+ 8000df4:	619a      	str	r2, [r3, #24]
+	REG_CLR_BIT(pLTDC->GCR, LTDC_GCR_DEPOL_Pos);
+ 8000df6:	683b      	ldr	r3, [r7, #0]
+ 8000df8:	699b      	ldr	r3, [r3, #24]
+ 8000dfa:	f023 5200 	bic.w	r2, r3, #536870912	@ 0x20000000
+ 8000dfe:	683b      	ldr	r3, [r7, #0]
+ 8000e00:	619a      	str	r2, [r3, #24]
+	//enable ltdc peripheral
+	REG_SET_BIT(pLTDC->GCR, LTDC_GCR_LTDCEN_Pos);
+ 8000e02:	683b      	ldr	r3, [r7, #0]
+ 8000e04:	699b      	ldr	r3, [r3, #24]
+ 8000e06:	f043 0201 	orr.w	r2, r3, #1
+ 8000e0a:	683b      	ldr	r3, [r7, #0]
+ 8000e0c:	619a      	str	r2, [r3, #24]
+
+}
+ 8000e0e:	bf00      	nop
+ 8000e10:	370c      	adds	r7, #12
+ 8000e12:	46bd      	mov	sp, r7
+ 8000e14:	bc80      	pop	{r7}
+ 8000e16:	4770      	bx	lr
+ 8000e18:	40023800 	.word	0x40023800
+ 8000e1c:	40016800 	.word	0x40016800
+
+08000e20 <LTDC_Layer_Init>:
+
+
+
+void LTDC_Layer_Init(LTDC_Layer_TypeDef *pLayer){
+ 8000e20:	b580      	push	{r7, lr}
+ 8000e22:	b08e      	sub	sp, #56	@ 0x38
+ 8000e24:	af00      	add	r7, sp, #0
+ 8000e26:	6078      	str	r0, [r7, #4]
+	LTDC_TypeDef *pLTDC = LTDC;
+ 8000e28:	4b6c      	ldr	r3, [pc, #432]	@ (8000fdc <LTDC_Layer_Init+0x1bc>)
+ 8000e2a:	637b      	str	r3, [r7, #52]	@ 0x34
+	uint32_t tmp = 0;
+ 8000e2c:	2300      	movs	r3, #0
+ 8000e2e:	633b      	str	r3, [r7, #48]	@ 0x30
+
+	//1. configure the pixel format of the layer's framebuffer
+	REG_SET_VAL(pLayer->PFCR,0x2U,0x7U,LTDC_LxPFCR_PF_Pos);
+ 8000e30:	687b      	ldr	r3, [r7, #4]
+ 8000e32:	691b      	ldr	r3, [r3, #16]
+ 8000e34:	f023 0207 	bic.w	r2, r3, #7
+ 8000e38:	687b      	ldr	r3, [r7, #4]
+ 8000e3a:	611a      	str	r2, [r3, #16]
+ 8000e3c:	687b      	ldr	r3, [r7, #4]
+ 8000e3e:	691b      	ldr	r3, [r3, #16]
+ 8000e40:	f043 0202 	orr.w	r2, r3, #2
+ 8000e44:	687b      	ldr	r3, [r7, #4]
+ 8000e46:	611a      	str	r2, [r3, #16]
+
+	//2. configure the constant alpha and blending factors
+	REG_SET_VAL(pLayer->CACR,255U,0xFFU,LTDC_LxCACR_CONSTA_Pos);
+ 8000e48:	687b      	ldr	r3, [r7, #4]
+ 8000e4a:	695b      	ldr	r3, [r3, #20]
+ 8000e4c:	f023 02ff 	bic.w	r2, r3, #255	@ 0xff
+ 8000e50:	687b      	ldr	r3, [r7, #4]
+ 8000e52:	615a      	str	r2, [r3, #20]
+ 8000e54:	687b      	ldr	r3, [r7, #4]
+ 8000e56:	695b      	ldr	r3, [r3, #20]
+ 8000e58:	f043 02ff 	orr.w	r2, r3, #255	@ 0xff
+ 8000e5c:	687b      	ldr	r3, [r7, #4]
+ 8000e5e:	615a      	str	r2, [r3, #20]
+	tmp = 0;
+ 8000e60:	2300      	movs	r3, #0
+ 8000e62:	633b      	str	r3, [r7, #48]	@ 0x30
+	REG_SET_VAL(tmp,0x4U,0x7U,LTDC_LxBFCR_BF1_Pos);
+ 8000e64:	6b3b      	ldr	r3, [r7, #48]	@ 0x30
+ 8000e66:	f423 63e0 	bic.w	r3, r3, #1792	@ 0x700
+ 8000e6a:	633b      	str	r3, [r7, #48]	@ 0x30
+ 8000e6c:	6b3b      	ldr	r3, [r7, #48]	@ 0x30
+ 8000e6e:	f443 6380 	orr.w	r3, r3, #1024	@ 0x400
+ 8000e72:	633b      	str	r3, [r7, #48]	@ 0x30
+	REG_SET_VAL(tmp,0x5U,0x7U,LTDC_LxBFCR_BF2_Pos);
+ 8000e74:	6b3b      	ldr	r3, [r7, #48]	@ 0x30
+ 8000e76:	f023 0307 	bic.w	r3, r3, #7
+ 8000e7a:	633b      	str	r3, [r7, #48]	@ 0x30
+ 8000e7c:	6b3b      	ldr	r3, [r7, #48]	@ 0x30
+ 8000e7e:	f043 0305 	orr.w	r3, r3, #5
+ 8000e82:	633b      	str	r3, [r7, #48]	@ 0x30
+	REG_WRITE(pLayer->BFCR,tmp);
+ 8000e84:	687b      	ldr	r3, [r7, #4]
+ 8000e86:	6b3a      	ldr	r2, [r7, #48]	@ 0x30
+ 8000e88:	61da      	str	r2, [r3, #28]
+
+
+	//3. Configure layer position (Windowing)
+	uint32_t AHBP =  REG_READ_VAL(pLTDC->BPCR,0xFFFU,LTDC_BPCR_AHBP_Pos);
+ 8000e8a:	6b7b      	ldr	r3, [r7, #52]	@ 0x34
+ 8000e8c:	68db      	ldr	r3, [r3, #12]
+ 8000e8e:	0c1b      	lsrs	r3, r3, #16
+ 8000e90:	f3c3 030b 	ubfx	r3, r3, #0, #12
+ 8000e94:	62fb      	str	r3, [r7, #44]	@ 0x2c
+	uint32_t WHSTART = AHBP+LTDC_LAYER_H_START +1;
+ 8000e96:	6afb      	ldr	r3, [r7, #44]	@ 0x2c
+ 8000e98:	3301      	adds	r3, #1
+ 8000e9a:	62bb      	str	r3, [r7, #40]	@ 0x28
+	REG_SET_VAL(tmp,WHSTART,0xFFFU,LTDC_LxWHPCR_WHSTPOS_Pos);
+ 8000e9c:	6b3b      	ldr	r3, [r7, #48]	@ 0x30
+ 8000e9e:	f423 637f 	bic.w	r3, r3, #4080	@ 0xff0
+ 8000ea2:	f023 030f 	bic.w	r3, r3, #15
+ 8000ea6:	633b      	str	r3, [r7, #48]	@ 0x30
+ 8000ea8:	6b3a      	ldr	r2, [r7, #48]	@ 0x30
+ 8000eaa:	6abb      	ldr	r3, [r7, #40]	@ 0x28
+ 8000eac:	4313      	orrs	r3, r2
+ 8000eae:	633b      	str	r3, [r7, #48]	@ 0x30
+
+	uint32_t WHSTOP = AHBP+LTDC_LAYER_H_START+LTDC_LAYER_WIDTH+1;
+ 8000eb0:	6afb      	ldr	r3, [r7, #44]	@ 0x2c
+ 8000eb2:	33f1      	adds	r3, #241	@ 0xf1
+ 8000eb4:	627b      	str	r3, [r7, #36]	@ 0x24
+	uint32_t AAW =   REG_READ_VAL(pLTDC->AWCR,0xFFFU,LTDC_AWCR_AAW_Pos);
+ 8000eb6:	6b7b      	ldr	r3, [r7, #52]	@ 0x34
+ 8000eb8:	691b      	ldr	r3, [r3, #16]
+ 8000eba:	0c1b      	lsrs	r3, r3, #16
+ 8000ebc:	f3c3 030b 	ubfx	r3, r3, #0, #12
+ 8000ec0:	623b      	str	r3, [r7, #32]
+	WHSTOP = (WHSTOP > AAW)?AAW:WHSTOP;
+ 8000ec2:	6a7a      	ldr	r2, [r7, #36]	@ 0x24
+ 8000ec4:	6a3b      	ldr	r3, [r7, #32]
+ 8000ec6:	4293      	cmp	r3, r2
+ 8000ec8:	bf28      	it	cs
+ 8000eca:	4613      	movcs	r3, r2
+ 8000ecc:	627b      	str	r3, [r7, #36]	@ 0x24
+	REG_SET_VAL(tmp,WHSTOP,0xFFFU,LTDC_LxWHPCR_WHSPPOS_Pos);
+ 8000ece:	6b3b      	ldr	r3, [r7, #48]	@ 0x30
+ 8000ed0:	f023 637f 	bic.w	r3, r3, #267386880	@ 0xff00000
+ 8000ed4:	f423 2370 	bic.w	r3, r3, #983040	@ 0xf0000
+ 8000ed8:	633b      	str	r3, [r7, #48]	@ 0x30
+ 8000eda:	6a7b      	ldr	r3, [r7, #36]	@ 0x24
+ 8000edc:	041b      	lsls	r3, r3, #16
+ 8000ede:	6b3a      	ldr	r2, [r7, #48]	@ 0x30
+ 8000ee0:	4313      	orrs	r3, r2
+ 8000ee2:	633b      	str	r3, [r7, #48]	@ 0x30
+
+	REG_WRITE(pLayer->WHPCR,tmp);
+ 8000ee4:	687b      	ldr	r3, [r7, #4]
+ 8000ee6:	6b3a      	ldr	r2, [r7, #48]	@ 0x30
+ 8000ee8:	605a      	str	r2, [r3, #4]
+
+	tmp = 0;
+ 8000eea:	2300      	movs	r3, #0
+ 8000eec:	633b      	str	r3, [r7, #48]	@ 0x30
+	uint32_t AVBP = REG_READ_VAL(pLTDC->BPCR,0x7FFU,LTDC_BPCR_AVBP_Pos);
+ 8000eee:	6b7b      	ldr	r3, [r7, #52]	@ 0x34
+ 8000ef0:	68db      	ldr	r3, [r3, #12]
+ 8000ef2:	f3c3 030a 	ubfx	r3, r3, #0, #11
+ 8000ef6:	61fb      	str	r3, [r7, #28]
+	uint32_t WVSTART = AVBP+LTDC_LAYER_V_START+1;
+ 8000ef8:	69fb      	ldr	r3, [r7, #28]
+ 8000efa:	3301      	adds	r3, #1
+ 8000efc:	61bb      	str	r3, [r7, #24]
+	REG_SET_VAL(tmp,WVSTART,0x7FFU,LTDC_LxWVPCR_WVSTPOS_Pos);
+ 8000efe:	6b3b      	ldr	r3, [r7, #48]	@ 0x30
+ 8000f00:	f423 63ff 	bic.w	r3, r3, #2040	@ 0x7f8
+ 8000f04:	f023 0307 	bic.w	r3, r3, #7
+ 8000f08:	633b      	str	r3, [r7, #48]	@ 0x30
+ 8000f0a:	6b3a      	ldr	r2, [r7, #48]	@ 0x30
+ 8000f0c:	69bb      	ldr	r3, [r7, #24]
+ 8000f0e:	4313      	orrs	r3, r2
+ 8000f10:	633b      	str	r3, [r7, #48]	@ 0x30
+
+	uint32_t AAH = REG_READ_VAL(pLTDC->AWCR,0x7FFU,LTDC_AWCR_AAH_Pos);
+ 8000f12:	6b7b      	ldr	r3, [r7, #52]	@ 0x34
+ 8000f14:	691b      	ldr	r3, [r3, #16]
+ 8000f16:	f3c3 030a 	ubfx	r3, r3, #0, #11
+ 8000f1a:	617b      	str	r3, [r7, #20]
+	uint32_t WVSTOP = AVBP+LTDC_LAYER_V_START+LTDC_LAYER_HEIGHT+1;
+ 8000f1c:	69fb      	ldr	r3, [r7, #28]
+ 8000f1e:	f203 1341 	addw	r3, r3, #321	@ 0x141
+ 8000f22:	613b      	str	r3, [r7, #16]
+	WVSTOP = (WVSTOP > AAH)?AAH:WVSTOP;
+ 8000f24:	693a      	ldr	r2, [r7, #16]
+ 8000f26:	697b      	ldr	r3, [r7, #20]
+ 8000f28:	4293      	cmp	r3, r2
+ 8000f2a:	bf28      	it	cs
+ 8000f2c:	4613      	movcs	r3, r2
+ 8000f2e:	613b      	str	r3, [r7, #16]
+	REG_SET_VAL(tmp,WVSTOP,0x7FFU,LTDC_LxWVPCR_WVSPPOS_Pos);
+ 8000f30:	6b3b      	ldr	r3, [r7, #48]	@ 0x30
+ 8000f32:	f023 63ff 	bic.w	r3, r3, #133693440	@ 0x7f80000
+ 8000f36:	f423 23e0 	bic.w	r3, r3, #458752	@ 0x70000
+ 8000f3a:	633b      	str	r3, [r7, #48]	@ 0x30
+ 8000f3c:	693b      	ldr	r3, [r7, #16]
+ 8000f3e:	041b      	lsls	r3, r3, #16
+ 8000f40:	6b3a      	ldr	r2, [r7, #48]	@ 0x30
+ 8000f42:	4313      	orrs	r3, r2
+ 8000f44:	633b      	str	r3, [r7, #48]	@ 0x30
+
+	REG_WRITE(pLayer->WVPCR,tmp);
+ 8000f46:	687b      	ldr	r3, [r7, #4]
+ 8000f48:	6b3a      	ldr	r2, [r7, #48]	@ 0x30
+ 8000f4a:	609a      	str	r2, [r3, #8]
+
+	//4. Configure Frame buffer address
+	REG_WRITE(pLayer->CFBAR,lcd_get_fb_address());
+ 8000f4c:	f7ff fd24 	bl	8000998 <lcd_get_fb_address>
+ 8000f50:	4602      	mov	r2, r0
+ 8000f52:	687b      	ldr	r3, [r7, #4]
+ 8000f54:	629a      	str	r2, [r3, #40]	@ 0x28
+
+	//5. Configure the default color of the layer (optional)
+	REG_WRITE(pLayer->DCCR, 0xFF01FFFFU);
+ 8000f56:	687b      	ldr	r3, [r7, #4]
+ 8000f58:	f46f 027e 	mvn.w	r2, #16646144	@ 0xfe0000
+ 8000f5c:	619a      	str	r2, [r3, #24]
+
+	//6 . Configure pitch, line length and total lines of the frame buffer
+	tmp = 0;
+ 8000f5e:	2300      	movs	r3, #0
+ 8000f60:	633b      	str	r3, [r7, #48]	@ 0x30
+	uint32_t pitch =  LTDC_LAYER_WIDTH * 2;
+ 8000f62:	f44f 73f0 	mov.w	r3, #480	@ 0x1e0
+ 8000f66:	60fb      	str	r3, [r7, #12]
+	uint32_t line_len = pitch + 3;
+ 8000f68:	68fb      	ldr	r3, [r7, #12]
+ 8000f6a:	3303      	adds	r3, #3
+ 8000f6c:	60bb      	str	r3, [r7, #8]
+	REG_SET_VAL(tmp,pitch,0x1FFFU,LTDC_LxCFBLR_CFBP_Pos);
+ 8000f6e:	6b3b      	ldr	r3, [r7, #48]	@ 0x30
+ 8000f70:	f023 53ff 	bic.w	r3, r3, #534773760	@ 0x1fe00000
+ 8000f74:	f423 13f8 	bic.w	r3, r3, #2031616	@ 0x1f0000
+ 8000f78:	633b      	str	r3, [r7, #48]	@ 0x30
+ 8000f7a:	68fb      	ldr	r3, [r7, #12]
+ 8000f7c:	041b      	lsls	r3, r3, #16
+ 8000f7e:	6b3a      	ldr	r2, [r7, #48]	@ 0x30
+ 8000f80:	4313      	orrs	r3, r2
+ 8000f82:	633b      	str	r3, [r7, #48]	@ 0x30
+	REG_SET_VAL(tmp,line_len,0x1FFFU,LTDC_LxCFBLR_CFBLL_Pos);
+ 8000f84:	6b3b      	ldr	r3, [r7, #48]	@ 0x30
+ 8000f86:	f423 53ff 	bic.w	r3, r3, #8160	@ 0x1fe0
+ 8000f8a:	f023 031f 	bic.w	r3, r3, #31
+ 8000f8e:	633b      	str	r3, [r7, #48]	@ 0x30
+ 8000f90:	6b3a      	ldr	r2, [r7, #48]	@ 0x30
+ 8000f92:	68bb      	ldr	r3, [r7, #8]
+ 8000f94:	4313      	orrs	r3, r2
+ 8000f96:	633b      	str	r3, [r7, #48]	@ 0x30
+	REG_WRITE(pLayer->CFBLR,tmp);
+ 8000f98:	687b      	ldr	r3, [r7, #4]
+ 8000f9a:	6b3a      	ldr	r2, [r7, #48]	@ 0x30
+ 8000f9c:	62da      	str	r2, [r3, #44]	@ 0x2c
+
+	REG_SET_VAL(pLayer->CFBLNR,LTDC_LAYER_HEIGHT,0x7FFU,LTDC_LxCFBLNR_CFBLNBR_Pos);
+ 8000f9e:	687b      	ldr	r3, [r7, #4]
+ 8000fa0:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000fa2:	f423 63ff 	bic.w	r3, r3, #2040	@ 0x7f8
+ 8000fa6:	f023 0307 	bic.w	r3, r3, #7
+ 8000faa:	687a      	ldr	r2, [r7, #4]
+ 8000fac:	6313      	str	r3, [r2, #48]	@ 0x30
+ 8000fae:	687b      	ldr	r3, [r7, #4]
+ 8000fb0:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000fb2:	f443 72a0 	orr.w	r2, r3, #320	@ 0x140
+ 8000fb6:	687b      	ldr	r3, [r7, #4]
+ 8000fb8:	631a      	str	r2, [r3, #48]	@ 0x30
+
+	//7. Enable the layer
+	REG_SET_BIT(pLayer->CR,LTDC_LxCR_LEN_Pos);
+ 8000fba:	687b      	ldr	r3, [r7, #4]
+ 8000fbc:	681b      	ldr	r3, [r3, #0]
+ 8000fbe:	f043 0201 	orr.w	r2, r3, #1
+ 8000fc2:	687b      	ldr	r3, [r7, #4]
+ 8000fc4:	601a      	str	r2, [r3, #0]
+
+	//8. Activate immediate reload after enabling the layer
+	REG_SET_BIT(pLTDC->SRCR,LTDC_SRCR_IMR_Pos);
+ 8000fc6:	6b7b      	ldr	r3, [r7, #52]	@ 0x34
+ 8000fc8:	6a5b      	ldr	r3, [r3, #36]	@ 0x24
+ 8000fca:	f043 0201 	orr.w	r2, r3, #1
+ 8000fce:	6b7b      	ldr	r3, [r7, #52]	@ 0x34
+ 8000fd0:	625a      	str	r2, [r3, #36]	@ 0x24
+
+}
+ 8000fd2:	bf00      	nop
+ 8000fd4:	3738      	adds	r7, #56	@ 0x38
+ 8000fd6:	46bd      	mov	sp, r7
+ 8000fd8:	bd80      	pop	{r7, pc}
+ 8000fda:	bf00      	nop
+ 8000fdc:	40016800 	.word	0x40016800
+
+08000fe0 <SystemClock_Setup>:
+
+void SystemClock_Setup(void)
+{
+ 8000fe0:	b480      	push	{r7}
+ 8000fe2:	b085      	sub	sp, #20
+ 8000fe4:	af00      	add	r7, sp, #0
+	RCC_TypeDef *pRCC = RCC;
+ 8000fe6:	4b71      	ldr	r3, [pc, #452]	@ (80011ac <SystemClock_Setup+0x1cc>)
+ 8000fe8:	60fb      	str	r3, [r7, #12]
+	FLASH_TypeDef *pFlash = FLASH;
+ 8000fea:	4b71      	ldr	r3, [pc, #452]	@ (80011b0 <SystemClock_Setup+0x1d0>)
+ 8000fec:	60bb      	str	r3, [r7, #8]
+	PWR_TypeDef *pPWR = PWR;
+ 8000fee:	4b71      	ldr	r3, [pc, #452]	@ (80011b4 <SystemClock_Setup+0x1d4>)
+ 8000ff0:	607b      	str	r3, [r7, #4]
+
+	//1. Program flash wait states
+	REG_SET_VAL(pFlash->ACR,0x5U,0xFU,FLASH_ACR_LATENCY_Pos);
+ 8000ff2:	68bb      	ldr	r3, [r7, #8]
+ 8000ff4:	681b      	ldr	r3, [r3, #0]
+ 8000ff6:	f023 020f 	bic.w	r2, r3, #15
+ 8000ffa:	68bb      	ldr	r3, [r7, #8]
+ 8000ffc:	601a      	str	r2, [r3, #0]
+ 8000ffe:	68bb      	ldr	r3, [r7, #8]
+ 8001000:	681b      	ldr	r3, [r3, #0]
+ 8001002:	f043 0205 	orr.w	r2, r3, #5
+ 8001006:	68bb      	ldr	r3, [r7, #8]
+ 8001008:	601a      	str	r2, [r3, #0]
+
+	//2. Over drive settings
+	REG_SET_BIT(pRCC->APB1ENR,RCC_APB1ENR_PWREN_Pos); 	/*Enable clock for PWR register access*/
+ 800100a:	68fb      	ldr	r3, [r7, #12]
+ 800100c:	6c1b      	ldr	r3, [r3, #64]	@ 0x40
+ 800100e:	f043 5280 	orr.w	r2, r3, #268435456	@ 0x10000000
+ 8001012:	68fb      	ldr	r3, [r7, #12]
+ 8001014:	641a      	str	r2, [r3, #64]	@ 0x40
+	REG_SET_VAL(pPWR->CR,0x3,0x3,PWR_CR_VOS_Pos); 		/*VOS = 0b11*/
+ 8001016:	687b      	ldr	r3, [r7, #4]
+ 8001018:	681b      	ldr	r3, [r3, #0]
+ 800101a:	f423 4240 	bic.w	r2, r3, #49152	@ 0xc000
+ 800101e:	687b      	ldr	r3, [r7, #4]
+ 8001020:	601a      	str	r2, [r3, #0]
+ 8001022:	687b      	ldr	r3, [r7, #4]
+ 8001024:	681b      	ldr	r3, [r3, #0]
+ 8001026:	f443 4240 	orr.w	r2, r3, #49152	@ 0xc000
+ 800102a:	687b      	ldr	r3, [r7, #4]
+ 800102c:	601a      	str	r2, [r3, #0]
+	REG_SET_BIT(pPWR->CR,PWR_CR_ODEN_Pos);       		/* Activate over drive mode */
+ 800102e:	687b      	ldr	r3, [r7, #4]
+ 8001030:	681b      	ldr	r3, [r3, #0]
+ 8001032:	f443 3280 	orr.w	r2, r3, #65536	@ 0x10000
+ 8001036:	687b      	ldr	r3, [r7, #4]
+ 8001038:	601a      	str	r2, [r3, #0]
+	while(! REG_READ_BIT(pPWR->CSR,PWR_CSR_ODRDY_Pos)); /* wait for overdrive ready*/
+ 800103a:	bf00      	nop
+ 800103c:	687b      	ldr	r3, [r7, #4]
+ 800103e:	685b      	ldr	r3, [r3, #4]
+ 8001040:	f403 3380 	and.w	r3, r3, #65536	@ 0x10000
+ 8001044:	2b00      	cmp	r3, #0
+ 8001046:	d0f9      	beq.n	800103c <SystemClock_Setup+0x5c>
+	REG_SET_BIT(pPWR->CR,PWR_CR_ODSWEN_Pos);     		/* Over drive switch enable*/
+ 8001048:	687b      	ldr	r3, [r7, #4]
+ 800104a:	681b      	ldr	r3, [r3, #0]
+ 800104c:	f443 3200 	orr.w	r2, r3, #131072	@ 0x20000
+ 8001050:	687b      	ldr	r3, [r7, #4]
+ 8001052:	601a      	str	r2, [r3, #0]
+
+
+	//3. Setting up main PLL
+	REG_SET_VAL(pRCC->PLLCFGR,0x8U,0x3FU,RCC_PLLCFGR_PLLM_Pos); /*PLL_M*/
+ 8001054:	68fb      	ldr	r3, [r7, #12]
+ 8001056:	685b      	ldr	r3, [r3, #4]
+ 8001058:	f023 023f 	bic.w	r2, r3, #63	@ 0x3f
+ 800105c:	68fb      	ldr	r3, [r7, #12]
+ 800105e:	605a      	str	r2, [r3, #4]
+ 8001060:	68fb      	ldr	r3, [r7, #12]
+ 8001062:	685b      	ldr	r3, [r3, #4]
+ 8001064:	f043 0208 	orr.w	r2, r3, #8
+ 8001068:	68fb      	ldr	r3, [r7, #12]
+ 800106a:	605a      	str	r2, [r3, #4]
+	REG_SET_VAL(pRCC->PLLCFGR,180U,0x1FFU,RCC_PLLCFGR_PLLN_Pos); /*PLL_N*/
+ 800106c:	68fb      	ldr	r3, [r7, #12]
+ 800106e:	685b      	ldr	r3, [r3, #4]
+ 8001070:	f423 43ff 	bic.w	r3, r3, #32640	@ 0x7f80
+ 8001074:	f023 0340 	bic.w	r3, r3, #64	@ 0x40
+ 8001078:	68fa      	ldr	r2, [r7, #12]
+ 800107a:	6053      	str	r3, [r2, #4]
+ 800107c:	68fb      	ldr	r3, [r7, #12]
+ 800107e:	685b      	ldr	r3, [r3, #4]
+ 8001080:	f443 5234 	orr.w	r2, r3, #11520	@ 0x2d00
+ 8001084:	68fb      	ldr	r3, [r7, #12]
+ 8001086:	605a      	str	r2, [r3, #4]
+	REG_SET_VAL(pRCC->PLLCFGR,0x00U,0x3U,RCC_PLLCFGR_PLLP_Pos); /*PLL_P*/
+ 8001088:	68fb      	ldr	r3, [r7, #12]
+ 800108a:	685b      	ldr	r3, [r3, #4]
+ 800108c:	f423 3240 	bic.w	r2, r3, #196608	@ 0x30000
+ 8001090:	68fb      	ldr	r3, [r7, #12]
+ 8001092:	605a      	str	r2, [r3, #4]
+ 8001094:	68fb      	ldr	r3, [r7, #12]
+ 8001096:	685a      	ldr	r2, [r3, #4]
+ 8001098:	68fb      	ldr	r3, [r7, #12]
+ 800109a:	605a      	str	r2, [r3, #4]
+
+	/////////////////This step is only required if you are using RGB interface ////////////
+	//4. Setting up LCD_CLK using PLLSAI block
+	REG_SET_VAL(pRCC->PLLSAICFGR,50U,0x1FFU,RCC_PLLSAICFGR_PLLSAIN_Pos); /*PLLSAI_N*/
+ 800109c:	68fb      	ldr	r3, [r7, #12]
+ 800109e:	f8d3 3088 	ldr.w	r3, [r3, #136]	@ 0x88
+ 80010a2:	f423 43ff 	bic.w	r3, r3, #32640	@ 0x7f80
+ 80010a6:	f023 0340 	bic.w	r3, r3, #64	@ 0x40
+ 80010aa:	68fa      	ldr	r2, [r7, #12]
+ 80010ac:	f8c2 3088 	str.w	r3, [r2, #136]	@ 0x88
+ 80010b0:	68fb      	ldr	r3, [r7, #12]
+ 80010b2:	f8d3 3088 	ldr.w	r3, [r3, #136]	@ 0x88
+ 80010b6:	f443 6248 	orr.w	r2, r3, #3200	@ 0xc80
+ 80010ba:	68fb      	ldr	r3, [r7, #12]
+ 80010bc:	f8c3 2088 	str.w	r2, [r3, #136]	@ 0x88
+	REG_SET_VAL(pRCC->PLLSAICFGR,0x02U,0x7U,RCC_PLLSAICFGR_PLLSAIR_Pos); /*PLLSAI_R*/
+ 80010c0:	68fb      	ldr	r3, [r7, #12]
+ 80010c2:	f8d3 3088 	ldr.w	r3, [r3, #136]	@ 0x88
+ 80010c6:	f023 42e0 	bic.w	r2, r3, #1879048192	@ 0x70000000
+ 80010ca:	68fb      	ldr	r3, [r7, #12]
+ 80010cc:	f8c3 2088 	str.w	r2, [r3, #136]	@ 0x88
+ 80010d0:	68fb      	ldr	r3, [r7, #12]
+ 80010d2:	f8d3 3088 	ldr.w	r3, [r3, #136]	@ 0x88
+ 80010d6:	f043 5200 	orr.w	r2, r3, #536870912	@ 0x20000000
+ 80010da:	68fb      	ldr	r3, [r7, #12]
+ 80010dc:	f8c3 2088 	str.w	r2, [r3, #136]	@ 0x88
+	/*LCD_CLK = 6.25MHz*/
+	REG_SET_VAL(pRCC->DCKCFGR,0x02U,0x3U,RCC_DCKCFGR_PLLSAIDIVR_Pos); /*DIV*/
+ 80010e0:	68fb      	ldr	r3, [r7, #12]
+ 80010e2:	f8d3 308c 	ldr.w	r3, [r3, #140]	@ 0x8c
+ 80010e6:	f423 3240 	bic.w	r2, r3, #196608	@ 0x30000
+ 80010ea:	68fb      	ldr	r3, [r7, #12]
+ 80010ec:	f8c3 208c 	str.w	r2, [r3, #140]	@ 0x8c
+ 80010f0:	68fb      	ldr	r3, [r7, #12]
+ 80010f2:	f8d3 308c 	ldr.w	r3, [r3, #140]	@ 0x8c
+ 80010f6:	f443 3200 	orr.w	r2, r3, #131072	@ 0x20000
+ 80010fa:	68fb      	ldr	r3, [r7, #12]
+ 80010fc:	f8c3 208c 	str.w	r2, [r3, #140]	@ 0x8c
+	REG_SET_BIT(pRCC->CR,RCC_CR_PLLSAION_Pos);
+ 8001100:	68fb      	ldr	r3, [r7, #12]
+ 8001102:	681b      	ldr	r3, [r3, #0]
+ 8001104:	f043 5280 	orr.w	r2, r3, #268435456	@ 0x10000000
+ 8001108:	68fb      	ldr	r3, [r7, #12]
+ 800110a:	601a      	str	r2, [r3, #0]
+	while(!REG_READ_BIT(pRCC->CR,RCC_CR_PLLSAIRDY_Pos));
+ 800110c:	bf00      	nop
+ 800110e:	68fb      	ldr	r3, [r7, #12]
+ 8001110:	681b      	ldr	r3, [r3, #0]
+ 8001112:	f003 5300 	and.w	r3, r3, #536870912	@ 0x20000000
+ 8001116:	2b00      	cmp	r3, #0
+ 8001118:	d0f9      	beq.n	800110e <SystemClock_Setup+0x12e>
+	///////////////////////////////////////////////////////////////////////////////////////
+
+	//5. Setting up AHB and APBx clocks
+	REG_SET_VAL(pRCC->CFGR,0U,0xFU,RCC_CFGR_HPRE_Pos); /*AHB prescaler*/
+ 800111a:	68fb      	ldr	r3, [r7, #12]
+ 800111c:	689b      	ldr	r3, [r3, #8]
+ 800111e:	f023 02f0 	bic.w	r2, r3, #240	@ 0xf0
+ 8001122:	68fb      	ldr	r3, [r7, #12]
+ 8001124:	609a      	str	r2, [r3, #8]
+ 8001126:	68fb      	ldr	r3, [r7, #12]
+ 8001128:	689a      	ldr	r2, [r3, #8]
+ 800112a:	68fb      	ldr	r3, [r7, #12]
+ 800112c:	609a      	str	r2, [r3, #8]
+	REG_SET_VAL(pRCC->CFGR,0x5U,0x7U,RCC_CFGR_PPRE1_Pos); /*APB1 prescaler*/
+ 800112e:	68fb      	ldr	r3, [r7, #12]
+ 8001130:	689b      	ldr	r3, [r3, #8]
+ 8001132:	f423 52e0 	bic.w	r2, r3, #7168	@ 0x1c00
+ 8001136:	68fb      	ldr	r3, [r7, #12]
+ 8001138:	609a      	str	r2, [r3, #8]
+ 800113a:	68fb      	ldr	r3, [r7, #12]
+ 800113c:	689b      	ldr	r3, [r3, #8]
+ 800113e:	f443 52a0 	orr.w	r2, r3, #5120	@ 0x1400
+ 8001142:	68fb      	ldr	r3, [r7, #12]
+ 8001144:	609a      	str	r2, [r3, #8]
+	REG_SET_VAL(pRCC->CFGR,0x4U,0x7U,RCC_CFGR_PPRE2_Pos); /*APB2 prescaler*/
+ 8001146:	68fb      	ldr	r3, [r7, #12]
+ 8001148:	689b      	ldr	r3, [r3, #8]
+ 800114a:	f423 4260 	bic.w	r2, r3, #57344	@ 0xe000
+ 800114e:	68fb      	ldr	r3, [r7, #12]
+ 8001150:	609a      	str	r2, [r3, #8]
+ 8001152:	68fb      	ldr	r3, [r7, #12]
+ 8001154:	689b      	ldr	r3, [r3, #8]
+ 8001156:	f443 4200 	orr.w	r2, r3, #32768	@ 0x8000
+ 800115a:	68fb      	ldr	r3, [r7, #12]
+ 800115c:	609a      	str	r2, [r3, #8]
+
+	//6. Turn on PLL and wait for PLLCLK ready
+	REG_SET_BIT(pRCC->CR,RCC_CR_PLLON_Pos);
+ 800115e:	68fb      	ldr	r3, [r7, #12]
+ 8001160:	681b      	ldr	r3, [r3, #0]
+ 8001162:	f043 7280 	orr.w	r2, r3, #16777216	@ 0x1000000
+ 8001166:	68fb      	ldr	r3, [r7, #12]
+ 8001168:	601a      	str	r2, [r3, #0]
+	while(!REG_READ_BIT(pRCC->CR,RCC_CR_PLLRDY_Pos));
+ 800116a:	bf00      	nop
+ 800116c:	68fb      	ldr	r3, [r7, #12]
+ 800116e:	681b      	ldr	r3, [r3, #0]
+ 8001170:	f003 7300 	and.w	r3, r3, #33554432	@ 0x2000000
+ 8001174:	2b00      	cmp	r3, #0
+ 8001176:	d0f9      	beq.n	800116c <SystemClock_Setup+0x18c>
+
+	//7. Switch PLLCLK as SYSCLK
+	REG_SET_VAL(pRCC->CFGR,0x2U,0x3U,RCC_CFGR_SW_Pos);
+ 8001178:	68fb      	ldr	r3, [r7, #12]
+ 800117a:	689b      	ldr	r3, [r3, #8]
+ 800117c:	f023 0203 	bic.w	r2, r3, #3
+ 8001180:	68fb      	ldr	r3, [r7, #12]
+ 8001182:	609a      	str	r2, [r3, #8]
+ 8001184:	68fb      	ldr	r3, [r7, #12]
+ 8001186:	689b      	ldr	r3, [r3, #8]
+ 8001188:	f043 0202 	orr.w	r2, r3, #2
+ 800118c:	68fb      	ldr	r3, [r7, #12]
+ 800118e:	609a      	str	r2, [r3, #8]
+	while(!(REG_READ_VAL(pRCC->CFGR,0x3U,RCC_CFGR_SWS_Pos) == 0x2U));
+ 8001190:	bf00      	nop
+ 8001192:	68fb      	ldr	r3, [r7, #12]
+ 8001194:	689b      	ldr	r3, [r3, #8]
+ 8001196:	089b      	lsrs	r3, r3, #2
+ 8001198:	f003 0303 	and.w	r3, r3, #3
+ 800119c:	2b02      	cmp	r3, #2
+ 800119e:	d1f8      	bne.n	8001192 <SystemClock_Setup+0x1b2>
+
+}
+ 80011a0:	bf00      	nop
+ 80011a2:	bf00      	nop
+ 80011a4:	3714      	adds	r7, #20
+ 80011a6:	46bd      	mov	sp, r7
+ 80011a8:	bc80      	pop	{r7}
+ 80011aa:	4770      	bx	lr
+ 80011ac:	40023800 	.word	0x40023800
+ 80011b0:	40023c00 	.word	0x40023c00
+ 80011b4:	40007000 	.word	0x40007000
+
+080011b8 <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+ 80011b8:	480d      	ldr	r0, [pc, #52]	@ (80011f0 <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+ 80011ba:	4685      	mov	sp, r0
+/* Call the clock system initialization function.*/
+  bl  SystemInit
+ 80011bc:	f3af 8000 	nop.w
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+ 80011c0:	480c      	ldr	r0, [pc, #48]	@ (80011f4 <LoopForever+0x6>)
+  ldr r1, =_edata
+ 80011c2:	490d      	ldr	r1, [pc, #52]	@ (80011f8 <LoopForever+0xa>)
+  ldr r2, =_sidata
+ 80011c4:	4a0d      	ldr	r2, [pc, #52]	@ (80011fc <LoopForever+0xe>)
+  movs r3, #0
+ 80011c6:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+ 80011c8:	e002      	b.n	80011d0 <LoopCopyDataInit>
+
+080011ca <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+ 80011ca:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+ 80011cc:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+ 80011ce:	3304      	adds	r3, #4
+
+080011d0 <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+ 80011d0:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+ 80011d2:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+ 80011d4:	d3f9      	bcc.n	80011ca <CopyDataInit>
+
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+ 80011d6:	4a0a      	ldr	r2, [pc, #40]	@ (8001200 <LoopForever+0x12>)
+  ldr r4, =_ebss
+ 80011d8:	4c0a      	ldr	r4, [pc, #40]	@ (8001204 <LoopForever+0x16>)
+  movs r3, #0
+ 80011da:	2300      	movs	r3, #0
+  b LoopFillZerobss
+ 80011dc:	e001      	b.n	80011e2 <LoopFillZerobss>
+
+080011de <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+ 80011de:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+ 80011e0:	3204      	adds	r2, #4
+
+080011e2 <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+ 80011e2:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+ 80011e4:	d3fb      	bcc.n	80011de <FillZerobss>
+
+/* Call static constructors */
+  bl __libc_init_array
+ 80011e6:	f000 f811 	bl	800120c <__libc_init_array>
+/* Call the application's entry point.*/
+  bl main
+ 80011ea:	f7ff fc49 	bl	8000a80 <main>
+
+080011ee <LoopForever>:
+
+LoopForever:
+  b LoopForever
+ 80011ee:	e7fe      	b.n	80011ee <LoopForever>
+  ldr   r0, =_estack
+ 80011f0:	20030000 	.word	0x20030000
+  ldr r0, =_sdata
+ 80011f4:	20000000 	.word	0x20000000
+  ldr r1, =_edata
+ 80011f8:	20000058 	.word	0x20000058
+  ldr r2, =_sidata
+ 80011fc:	08026aa8 	.word	0x08026aa8
+  ldr r2, =_sbss
+ 8001200:	20000058 	.word	0x20000058
+  ldr r4, =_ebss
+ 8001204:	20025874 	.word	0x20025874
+
+08001208 <ADC_IRQHandler>:
+ * @retval : None
+*/
+  .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+ 8001208:	e7fe      	b.n	8001208 <ADC_IRQHandler>
+	...
+
+0800120c <__libc_init_array>:
+ 800120c:	b570      	push	{r4, r5, r6, lr}
+ 800120e:	4d0d      	ldr	r5, [pc, #52]	@ (8001244 <__libc_init_array+0x38>)
+ 8001210:	4c0d      	ldr	r4, [pc, #52]	@ (8001248 <__libc_init_array+0x3c>)
+ 8001212:	1b64      	subs	r4, r4, r5
+ 8001214:	10a4      	asrs	r4, r4, #2
+ 8001216:	2600      	movs	r6, #0
+ 8001218:	42a6      	cmp	r6, r4
+ 800121a:	d109      	bne.n	8001230 <__libc_init_array+0x24>
+ 800121c:	4d0b      	ldr	r5, [pc, #44]	@ (800124c <__libc_init_array+0x40>)
+ 800121e:	4c0c      	ldr	r4, [pc, #48]	@ (8001250 <__libc_init_array+0x44>)
+ 8001220:	f000 f826 	bl	8001270 <_init>
+ 8001224:	1b64      	subs	r4, r4, r5
+ 8001226:	10a4      	asrs	r4, r4, #2
+ 8001228:	2600      	movs	r6, #0
+ 800122a:	42a6      	cmp	r6, r4
+ 800122c:	d105      	bne.n	800123a <__libc_init_array+0x2e>
+ 800122e:	bd70      	pop	{r4, r5, r6, pc}
+ 8001230:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8001234:	4798      	blx	r3
+ 8001236:	3601      	adds	r6, #1
+ 8001238:	e7ee      	b.n	8001218 <__libc_init_array+0xc>
+ 800123a:	f855 3b04 	ldr.w	r3, [r5], #4
+ 800123e:	4798      	blx	r3
+ 8001240:	3601      	adds	r6, #1
+ 8001242:	e7f2      	b.n	800122a <__libc_init_array+0x1e>
+ 8001244:	08026aa0 	.word	0x08026aa0
+ 8001248:	08026aa0 	.word	0x08026aa0
+ 800124c:	08026aa0 	.word	0x08026aa0
+ 8001250:	08026aa4 	.word	0x08026aa4
+
+08001254 <memcpy>:
+ 8001254:	440a      	add	r2, r1
+ 8001256:	4291      	cmp	r1, r2
+ 8001258:	f100 33ff 	add.w	r3, r0, #4294967295
+ 800125c:	d100      	bne.n	8001260 <memcpy+0xc>
+ 800125e:	4770      	bx	lr
+ 8001260:	b510      	push	{r4, lr}
+ 8001262:	f811 4b01 	ldrb.w	r4, [r1], #1
+ 8001266:	f803 4f01 	strb.w	r4, [r3, #1]!
+ 800126a:	4291      	cmp	r1, r2
+ 800126c:	d1f9      	bne.n	8001262 <memcpy+0xe>
+ 800126e:	bd10      	pop	{r4, pc}
+
+08001270 <_init>:
+ 8001270:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 8001272:	bf00      	nop
+ 8001274:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8001276:	bc08      	pop	{r3}
+ 8001278:	469e      	mov	lr, r3
+ 800127a:	4770      	bx	lr
+
+0800127c <_fini>:
+ 800127c:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 800127e:	bf00      	nop
+ 8001280:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8001282:	bc08      	pop	{r3}
+ 8001284:	469e      	mov	lr, r3
+ 8001286:	4770      	bx	lr

@@ -1,0 +1,9 @@
+../Src/lcd.c:179:6:LCD_Init	8	static
+../Src/lcd.c:188:6:LCD_Pin_Init	32	static
+../Src/lcd.c:241:6:LCD_SPI_Enable	16	static
+../Src/lcd.c:247:6:LCD_SPI_Init	16	static
+../Src/lcd.c:267:6:LCD_Reset	16	static
+../Src/lcd.c:273:6:LCD_Config	32	static
+../Src/lcd.c:405:6:LCD_Set_Orientation	24	static
+../Src/lcd.c:449:6:LCD_Write_Cmd	24	static
+../Src/lcd.c:462:6:LCD_Write_Data	24	static

@@ -1,0 +1,8 @@
+../Src/lcd_ex.c:27:10:lcd_get_fb_address	4	static
+../Src/lcd_ex.c:35:10:Convert_RGB888_to_RGB565	24	static
+../Src/lcd_ex.c:49:6:write_to_fb_rgb565	24	static
+../Src/lcd_ex.c:57:6:write_to_fb_rgb888	16	static
+../Src/lcd_ex.c:62:6:write_to_fb_rgb666	16	static
+../Src/lcd_ex.c:69:6:show_photo	8	static
+../Src/lcd_ex.c:73:6:lcd_set_fb_background_color	16	static
+../Src/lcd_ex.c:96:6:lcd_fill_rect	32	static
